@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f5c73">
+<title>Form Kick Off Meeting &amp; Survey Project</title>
+<style>
+:root{--ink:#1f2a37;--mute:#5b6773;--line:#b9c4cd;--accent:#0f5c73;--soft:#e8f0f3;--bg:#eef1f4;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .tt{margin-right:auto;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.bar .tt b{font-size:16px}
+#docName{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button,.bar summary{font:inherit;font-size:13px;padding:7px 12px;border:1px solid #fff;background:transparent;color:#fff;border-radius:4px;cursor:pointer}
+.bar button:focus-visible,.bar summary:focus-visible{background:#fff;color:var(--accent);outline:2px solid #fff;outline-offset:2px}
+.bar button.main{background:#fff;color:var(--accent);font-weight:600}
+.bar button[disabled]{cursor:progress}
+/* Warna sorot hanya untuk perangkat ber-mouse, supaya tombol tidak tertinggal menyala setelah diketuk di HP. */
+@media(hover:hover){
+ .bar button:hover,.bar summary:hover{background:#fff;color:var(--accent)}
+ .bar button.main:hover,.bar .menu button:hover,.btn:hover{background:var(--soft)}
+ .bar .menu button:hover{color:var(--ink)}
+ .btn.pri:hover{background:#0c4a5d}
+ .btn.dng:hover{background:#8f2424}
+}
+.bar summary{list-style:none;user-select:none}
+.bar summary::-webkit-details-marker{display:none}
+.bar summary::after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom-width:0;vertical-align:middle}
+.menu{position:absolute;right:16px;top:100%;z-index:6;display:flex;flex-direction:column;min-width:220px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bar .menu button{border:0;border-radius:3px;color:var(--ink);text-align:left;padding:9px 12px;font-size:14px}
+.bar .menu button:focus-visible{background:var(--soft);color:var(--ink);outline:2px solid var(--accent);outline-offset:-2px}
+.bar .st{width:100%;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12px}
+.bar .st .bad{background:#fff;color:#8f2424;padding:1px 6px;border-radius:3px;font-weight:600}
+.page{max-width:900px;margin:18px auto;background:var(--paper);padding:32px 36px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+h1{margin:0 0 4px;font-size:24px;color:var(--accent)}
+.sub{color:var(--mute);margin:0 0 20px}
+.head{display:flex;align-items:center;gap:20px;padding-bottom:16px;margin-bottom:8px;border-bottom:2px solid var(--accent)}
+.logo{height:84px;width:auto;flex:none}
+.ttl h1{margin:0 0 4px}
+.ttl .sub{margin:0}
+@media(max-width:640px){.head{flex-direction:column;align-items:flex-start}.logo{height:70px}}
+h2{font-size:17px;margin:28px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+input[type=text],input[type=password],input[type=date],input[type=time],select,textarea{width:100%;font:inherit;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:3px;background:#fff}
+textarea{resize:vertical;min-height:54px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+table{width:100%;border-collapse:collapse;margin-top:4px}
+th,td{border:1px solid var(--line);padding:3px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12.5px;padding:6px}
+td input,td select,td textarea{border:0;border-radius:0;padding:4px 5px;min-height:0}
+td textarea{min-height:30px}
+td textarea.sg{min-height:52px}
+#t_peserta th:nth-last-child(2){width:22%}
+#t_ko td:first-child{width:64px;text-align:center;vertical-align:middle}
+#t_ko td:nth-child(2){width:24%;padding:6px 8px;vertical-align:middle;font-weight:600}
+#t_ko .hint{display:flex;flex-direction:column;gap:3px;padding:6px 8px 2px}
+#t_ko .hint label{display:flex;gap:7px;align-items:flex-start;color:var(--ink);font-size:13.5px;margin:0}
+#t_ko .hint input{margin-top:3px}
+#t_ko .nl{font-size:12px;color:var(--mute);padding:4px 8px 0}
+#t_ko td textarea{min-height:46px}
+body.blankprint #t_ko td textarea{min-height:58px}
+td.x{width:34px;text-align:center}
+.x button{border:0;background:none;color:#a33;font-size:18px;cursor:pointer}
+.add{margin-top:8px;font:inherit;font-size:13px;padding:6px 12px;border:1px dashed var(--accent);background:#fff;color:var(--accent);border-radius:4px;cursor:pointer}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px}
+.checks label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px;margin:0}
+.checks input{margin-top:4px}
+.note{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.sign div{border:1px solid var(--line);padding:8px;text-align:center}
+.sign .sp{height:130px}
+.sign input{text-align:center}
+@media(max-width:640px){.page{padding:18px 14px}.grid,.checks,.sign{grid-template-columns:1fr}table{font-size:13px}.tw{overflow-x:auto}}
+
+.optrow{display:flex;flex-wrap:wrap;gap:4px 18px;padding:2px 0}
+.optrow label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;margin:0}
+td .optrow{flex-direction:column;gap:2px;padding:4px 5px}
+/* ---- Cetak / PDF ---- */
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:#fff;font-size:11pt}
+ .bar,.add,.x,.noprint{display:none!important}
+ .page{box-shadow:none;margin:0;padding:0;max-width:none}
+ h2{break-after:avoid}
+ table,.sign,.checks{break-inside:auto}
+ tr,.sign div{break-inside:avoid}
+ input:not([type=checkbox]),select,textarea{border-color:#888!important;-webkit-appearance:none;appearance:none}
+ textarea{resize:none;overflow:visible}
+ td input,td select,td textarea{border:0!important}
+}
+.figbox{border:1px solid var(--line);padding:8px 12px;break-inside:avoid;text-align:center}
+.figbox svg{width:100%;max-width:560px;height:auto;font-family:inherit}
+.figbox .note{text-align:left}
+.figbox svg{max-width:760px}
+.figbox .fo{display:flex;width:100%;height:100%;border:1px solid #888;border-radius:5px;background:#fff;overflow:hidden;box-sizing:border-box}
+.figbox .fo input[type=text]{flex:1;min-width:0;width:auto;height:100%;border:0;border-radius:0;padding:0 5px;font:13px "Segoe UI",Roboto,Arial,sans-serif;text-align:right;background:#fff}
+.figbox .fo span{display:flex;align-items:center;padding:0 7px;border-left:1px solid #bbb;font:12px "Segoe UI",Roboto,Arial,sans-serif;color:#1f2a37;background:#fff}
+.speed{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.speed input[type=text]{flex:0 0 150px;width:150px}
+.utl{border-top:1px dashed var(--line)}
+.urow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ul{display:flex;gap:8px;align-items:center;min-width:270px;margin:0;font-size:14px;color:var(--ink)}
+.ul:not(label){padding-left:24px}
+.dim.dbar{width:150px}
+.dim{display:flex;align-items:center;gap:6px}
+.dim input{flex:1;min-width:0}
+.dim span{color:var(--mute)}
+h3{font-size:15px;margin:20px 0 8px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:3px;break-after:avoid}
+body.blankprint textarea{min-height:70px}
+body.blankprint td textarea{min-height:34px}
+
+/* ---- Jendela: Daftar Form, sambungan GitHub, konfirmasi ---- */
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog[open]{display:flex;flex-direction:column}
+dialog.sm{width:min(480px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(20,30,40,.5)}
+dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dt{margin:0;padding:0;background:none;border:0;font-size:18px;color:var(--accent)}
+.db{padding:14px 18px;overflow:auto}
+.db p{margin:0 0 10px;overflow-wrap:anywhere}
+.db h3{margin-top:24px}
+.db label{margin-top:10px}
+.db ol{margin:6px 0 10px;padding-left:20px;font-size:13.5px}
+.db a{color:var(--accent)}
+.db summary{cursor:pointer;color:var(--accent);font-size:13.5px;padding:4px 0}
+.db [aria-invalid=true]{border-color:#a33}
+.df{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.btn{font:inherit;font-size:14px;min-height:38px;padding:7px 14px;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:4px;cursor:pointer}
+.btn:focus-visible,.db summary:focus-visible,.db a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.dng{background:#a33;border-color:#a33;color:#fff}
+.btn[disabled]{cursor:progress}
+.fa{display:flex;flex-wrap:wrap;gap:8px}
+.flist{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.flist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fi{flex:1 1 260px;min-width:0}
+.fn{font-weight:600;overflow-wrap:anywhere}
+.fm{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.empty{margin:12px 0 0;padding:14px;border:1px dashed var(--line);color:var(--mute);font-size:14px}
+.err{color:#8f2424;font-size:13.5px}
+.err:empty{display:none}
+@media(max-width:640px){
+ .bar{padding:8px 10px;gap:6px}
+ .bar .tt,.bar .w{display:none}
+ .bar>button,.more{flex:1 1 0;min-width:0}
+ .bar>button,.bar summary{min-height:44px;font-size:14px;padding:7px 8px}
+ .bar summary{display:flex;align-items:center;justify-content:center}
+ .menu{left:10px;right:10px}
+ .bar .menu button,.btn,.db input{min-height:44px}
+ .db summary{padding:12px 0}
+ .dh,.db,.df{padding-left:14px;padding-right:14px}
+}
+/* Saat dicetak, isi textarea ditampilkan lewat salinan teks biasa (.pm) supaya tulisan panjang tidak terpotong.
+   Textarea aslinya tetap ikut tata letak dengan tinggi nol, dan salinannya tidak ikut menentukan lebar (width:0 lalu
+   min-width:100%), supaya lebar kolom tabel di kertas sama seperti di layar. */
+.pm{display:none}
+@media print{
+ dialog{display:none!important}
+ textarea.hm{display:block!important;visibility:hidden!important;height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;overflow:hidden!important}
+ .pm{display:block;width:0;min-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #888;border-radius:3px;padding:6px 8px}
+ td .pm{border:0;padding:4px 5px}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="tt"><b>Form Kick Off &amp; Survey Project</b><span id="docName"></span></div>
+ <button type="button" onclick="openList()" aria-label="Daftar Form">Daftar<span class="w"> Form</span></button>
+ <button type="button" id="btnGh" onclick="saveGh()" aria-label="Simpan ke GitHub">Simpan<span class="w"> ke GitHub</span></button>
+ <button type="button" class="main" onclick="doPrint(false)" aria-label="Cetak / Simpan PDF"><span class="w">Cetak / Simpan </span>PDF</button>
+ <details class="more" id="more">
+  <summary>Lainnya</summary>
+  <div class="menu">
+   <button type="button" onclick="menu(newForm)">Form baru</button>
+   <button type="button" onclick="menu(function(){doPrint(true)})">Cetak formulir kosong</button>
+   <button type="button" onclick="menu(exportJSON)">Ekspor data (.json)</button>
+   <button type="button" onclick="menu(pickImport)">Impor data (.json)</button>
+   <button type="button" onclick="menu(resetAll)">Kosongkan form</button>
+  </div>
+ </details>
+ <input id="imp" type="file" accept=".json,application/json" hidden onchange="importJSON(this)">
+ <div class="st"><span id="status" role="status"></span><span id="ghState" role="status"></span></div>
+</div>
+
+<main class="page" id="form">
+<header class="head">
+ <img class="logo" src="data:image/png;base64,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" alt="Logo PT Multi Semesta Solusindo">
+ <div class="ttl">
+  <h1>Form Kick Off Meeting &amp; Survey Project</h1>
+  <p class="sub">PT Multi Semesta Solusindo<br>Machine Vision Solution and Industrial Automation</p>
+ </div>
+</header>
+
+<h2>A. Informasi Project</h2>
+<div class="grid">
+ <div class="full"><label>Nama Project</label><input type="text" data-k="nama"></div>
+ <div><label>Kode / Nomor Project</label><input type="text" data-k="kode"></div>
+ <div><label>Client / Owner Project</label><input type="text" data-k="klien"></div>
+ <div class="full"><label>Lokasi Project</label><input type="text" data-k="lokasi"></div>
+ <div><label>PIC Project Client</label><input type="text" data-k="pic_client"></div>
+ <div><label>PIC Project MSS</label><input type="text" data-k="pic_mss"></div>
+ <div><label>Tanggal Kick Off Meeting</label><input type="date" data-k="tgl_ko"></div>
+ <div><label>Waktu</label><input type="time" data-k="waktu_ko"></div>
+ <div><label>Tempat / Media Meeting</label><input type="text" data-k="tempat_ko"></div>
+ <div><label>Tanggal Survey Lapangan</label><input type="date" data-k="tgl_sv"></div>
+ <div class="full"><label>Jenis Project (Centang Yang Sesuai)</label><div class="checks" id="c_tipe"></div></div>
+ <div class="full"><label>Latar Belakang &amp; Tujuan Project</label><textarea data-k="tujuan"></textarea></div>
+</div>
+
+<h2>B. Daftar Peserta</h2>
+<div class="tw"><table id="t_peserta"></table></div>
+<button class="add" onclick="addRow('peserta')">+ Tambah Peserta</button>
+
+<h2>C. Pembahasan Kick Off Meeting</h2>
+<div class="tw"><table id="t_ko"></table></div>
+<div class="grid" style="margin-top:12px">
+ <div class="full"><label>Catatan Tambahan / Keputusan Rapat</label><textarea data-k="catatan_ko"></textarea></div>
+</div>
+
+<h2>D. Spesifikasi Teknis Yang Disepakati</h2>
+<h3>A. Inspection System</h3>
+<div class="grid">
+ <div class="full"><label>Tipe Device Kamera (Merk, Model, Resolusi, Mono/Color, Interface)</label><input type="text" data-k="cam_tipe"></div>
+ <div class="full"><label>Lensa: Jenis Fokus</label><div class="optrow"><label><input type="checkbox" data-k="lens_fokus_0" data-g="lens_fokus"><span>Manual Fokus</span></label><label><input type="checkbox" data-k="lens_fokus_1" data-g="lens_fokus"><span>Auto Fokus</span></label></div></div>
+<div class="full figbox">
+ <svg viewBox="0 0 760 345" role="img" aria-label="Ilustrasi pengukuran lensa: FOV horizontal, FOV vertical, working distance, dan focal length" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial,sans-serif">
+  <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46464a"/><stop offset="1" stop-color="#1c1c1f"/></linearGradient></defs>
+  <line x1="202.4" y1="48.4" x2="560.5" y2="154.6" stroke="#8a8a8a" stroke-width="1"/>
+  <line x1="86.7" y1="309.8" x2="560.5" y2="207.7" stroke="#8a8a8a" stroke-width="1"/>
+  <line x1="86.7" y1="163.4" x2="560.5" y2="175.8" stroke="#c4c4c4" stroke-width="1"/>
+  <line x1="202.4" y1="197.6" x2="560.5" y2="187.6" stroke="#c4c4c4" stroke-width="1"/>
+  <polygon points="86.7,163.4 202.4,48.4 202.4,197.6 86.7,309.8" fill="#4b5056" stroke="#222" stroke-width="1"/>
+  <line x1="86.7" y1="163.4" x2="86.7" y2="309.8" stroke="#15181b" stroke-width="3"/>
+  <line x1="94.4" y1="233.0" x2="202.4" y2="125.1" stroke="#d8d23a" stroke-width="1"/>
+  <line x1="144.5" y1="109.1" x2="144.5" y2="253.7" stroke="#d8d23a" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="144.5" y1="183.5" x2="557.5" y2="183.5" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="560.5" y="148.7" width="66.1" height="63.7" rx="9" fill="#2b2b30"/>
+  <rect x="571.1" y="151.0" width="10.0" height="59.0" fill="#e6e6e6"/>
+  <rect x="581.7" y="151.0" width="13.0" height="59.0" fill="#3d6fb4"/>
+  <polygon points="624.2,160.5 649.0,134.5 734.5,134.5 705.6,160.5" fill="#26262b"/>
+  <polygon points="705.6,160.5 734.5,134.5 734.5,200.6 705.6,228.9" fill="#1d1d21"/>
+  <rect x="624.2" y="160.5" width="81.4" height="69.6" rx="6" fill="#36363c"/>
+  <circle cx="718.6" cy="171.1" r="6" fill="#111" stroke="#555"/>
+  <line x1="88.5" y1="139.8" x2="202.4" y2="24.8" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="88.5" y1="133.3" x2="88.5" y2="154.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="202.4" y1="24.8" x2="202.4" y2="48.4" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="77.9" y1="168.1" x2="77.9" y2="315.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="72.0" y1="175.2" x2="83.8" y2="163.4" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="72.0" y1="323.3" x2="83.8" y2="311.5" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="144.5" y1="308.6" x2="569.4" y2="308.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="144.5" y1="297.9" x2="144.5" y2="318.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="569.4" y1="297.9" x2="569.4" y2="318.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="576.4" y1="308.6" x2="629.5" y2="308.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="576.4" y1="297.9" x2="576.4" y2="318.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="629.5" y1="297.9" x2="629.5" y2="318.6" stroke="#1f2a37" stroke-width="1"/>
+  <line x1="144.5" y1="253.7" x2="144.5" y2="297.9" stroke="#555" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="569.4" y1="213.6" x2="569.4" y2="297.9" stroke="#555" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="629.5" y1="233.0" x2="629.5" y2="297.9" stroke="#555" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="69.0" y="51.3" width="128" height="22" rx="5" fill="url(#tg)"/><text x="77.0" y="66.3" font-size="11.5" fill="#fff"><tspan fill="#aaa">1/4</tspan><tspan dx="9">FOV Horizontal</tspan></text>
+  <foreignObject x="69.0" y="76.3" width="94" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo"><input type="text" inputmode="decimal" data-k="cam_fov_p" aria-label="cam_fov_p"><span>mm</span></div></foreignObject>
+  <rect x="11.8" y="234.2" width="110" height="22" rx="5" fill="url(#tg)"/><text x="19.8" y="249.2" font-size="11.5" fill="#fff"><tspan fill="#aaa">2/4</tspan><tspan dx="9">FOV Vertical</tspan></text>
+  <foreignObject x="11.8" y="259.2" width="94" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo"><input type="text" inputmode="decimal" data-k="cam_fov_l" aria-label="cam_fov_l"><span>mm</span></div></foreignObject>
+  <rect x="334.5" y="267.3" width="142" height="22" rx="5" fill="url(#tg)"/><text x="342.5" y="282.3" font-size="11.5" fill="#fff"><tspan fill="#aaa">3/4</tspan><tspan dx="9">Working Distance</tspan></text>
+  <foreignObject x="334.5" y="292.3" width="94" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo"><input type="text" inputmode="decimal" data-k="cam_wd" aria-label="cam_wd"><span>mm</span></div></foreignObject>
+  <rect x="606.5" y="243.1" width="112" height="22" rx="5" fill="url(#tg)"/><text x="614.5" y="258.1" font-size="11.5" fill="#fff"><tspan fill="#aaa">4/4</tspan><tspan dx="9">Focal Length</tspan></text>
+  <foreignObject x="606.5" y="268.1" width="94" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo"><input type="text" inputmode="decimal" data-k="lens_fl" aria-label="lens_fl"><span>mm</span></div></foreignObject>
+ </svg>
+ <p class="note">FOV Horizontal = Panjang dan FOV Vertical = Lebar, diukur pada bidang objek. Working Distance diukur dari ujung depan lensa sampai bidang objek. Perkiraan: FOV &asymp; (Ukuran Sensor &times; WD) &divide; Focal Length.</p>
+</div>
+ <div><label>Lighting: Tipe (Ring, Bar, Backlight, Dome, Coaxial, Dll.)</label><input type="text" data-k="light_tipe"></div>
+ <div><label>Lighting: Warna (Putih, Merah, Biru, IR, Dll.)</label><input type="text" data-k="light_warna"></div>
+ <div class="full"><label>Trigger Sensor Kamera: Tipe</label><input type="text" data-k="trg_cam"></div>
+ <div class="full"><label>Bentuk &amp; Posisi Mekanik / Braket: Kamera, Lighting, Sensor Trigger Kamera</label><textarea data-k="mek_cam"></textarea></div>
+</div>
+<h3>B. Electrical System</h3>
+<div class="grid">
+ <div class="full"><label>Posisi Penempatan Control Panel</label><input type="text" data-k="panel_pos"></div>
+ <div><label>Tipe / Dimensi Control Panel</label><input type="text" data-k="panel_dim"></div>
+ <div><label>Kebutuhan Daya Listrik</label><input type="text" data-k="el_daya"></div>
+ <div class="full"><label>Sumber Tegangan</label><div class="optrow"><label><input type="checkbox" data-k="el_teg_0"><span>220 VAC 1 Phase</span></label><label><input type="checkbox" data-k="el_teg_1"><span>380 VAC 3 Phase</span></label><label><input type="checkbox" data-k="el_teg_2"><span>24 VDC</span></label><label><input type="checkbox" data-k="el_teg_3"><span>Lainnya</span></label></div></div>
+ <div class="full"><label>Material Panel</label><div class="optrow"><label><input type="checkbox" data-k="el_mat_0"><span>Stainless Steel</span></label><label><input type="checkbox" data-k="el_mat_1"><span>MS (Mild Steel)</span></label><label><input type="checkbox" data-k="el_mat_2"><span>Powder Coating</span></label><label><input type="checkbox" data-k="el_mat_3"><span>Plastic / Polimer</span></label></div></div>
+ <div><label>Menggunakan PLC</label><div class="optrow"><label><input type="checkbox" data-k="el_plc_0" data-g="el_plc"><span>Ya</span></label><label><input type="checkbox" data-k="el_plc_1" data-g="el_plc"><span>Tidak</span></label></div></div>
+ <div><label>Brand / Tipe PLC</label><input type="text" data-k="el_plc_brand"></div>
+ <div><label>Tipe MCB / MCCB</label><input type="text" data-k="el_mcb_tipe"></div>
+ <div><label>Spesifikasi MCB / MCCB (Ampere)</label><div class="dim"><input type="text" data-k="el_mcb_a"><span>A</span></div></div>
+ <div><label>Tipe Power Supply</label><input type="text" data-k="el_ps_tipe"></div>
+ <div><label>Spesifikasi Power Supply (Ampere)</label><div class="dim"><input type="text" data-k="el_ps_a"><span>A</span></div></div>
+ <div class="full"><label>Jalur Kabel &amp; Grounding (Cable Tray / Duct, Jarak Panel Ke Kamera, Grounding)</label><textarea data-k="el_kabel"></textarea></div>
+</div>
+<h3>C. Rejection System</h3>
+<div class="grid">
+ <div class="full"><label>Rejection System</label><div class="optrow"><label><input type="checkbox" data-k="rej_0" data-g="rej"><span>Tidak Ada</span></label><label><input type="checkbox" data-k="rej_1" data-g="rej"><span>Pneumatic Pusher</span></label><label><input type="checkbox" data-k="rej_2" data-g="rej"><span>Air Blower</span></label><label><input type="checkbox" data-k="rej_3" data-g="rej"><span>Diverter / Gate</span></label><label><input type="checkbox" data-k="rej_4" data-g="rej"><span>Lainnya (Tulis Di Detail)</span></label></div></div>
+ <div><label>Trigger Sensor Rejection: Tipe</label><input type="text" data-k="trg_rej"></div>
+ <div class="full"><label>Detail Rejection System (Posisi, Jarak Dari Kamera, Penampung Reject)</label><textarea data-k="rej_detail"></textarea></div>
+</div>
+<h3>D. Computerize System</h3>
+<div class="grid">
+ <div><label>Jenis Komputer</label><div class="optrow"><label><input type="checkbox" data-k="pc_jenis_0" data-g="pc_jenis"><span>All In One PPC</span></label><label><input type="checkbox" data-k="pc_jenis_1" data-g="pc_jenis"><span>Desktop PC</span></label><label><input type="checkbox" data-k="pc_jenis_2" data-g="pc_jenis"><span>IPC</span></label><label><input type="checkbox" data-k="pc_jenis_3" data-g="pc_jenis"><span>Mini PC</span></label></div></div>
+ <div><label>OS</label><input type="text" data-k="pc_os"></div>
+ <div><label>Prosesor</label><input type="text" data-k="pc_cpu"></div>
+ <div><label>RAM</label><input type="text" data-k="pc_ram"></div>
+ <div><label>Storage</label><input type="text" data-k="pc_storage"></div>
+ <div><label>Resolusi Layar</label><input type="text" data-k="pc_res"></div>
+ <div class="full"><label>Bentuk &amp; Posisi Mekanik / Braket PC</label><textarea data-k="pc_mek"></textarea></div>
+</div>
+<h3>E. Others Hardware</h3>
+<div class="checks" id="c_hw"></div>
+<div class="grid" style="margin-top:12px">
+ <div class="full"><label>Detail Komponen Lain (Conveyor, Autofeeder, Dll. Jika Ada): Jenis, Dimensi, Penyedia</label><textarea data-k="hw_detail"></textarea></div>
+</div>
+<h3>F. Software</h3>
+<div class="grid">
+ <div class="full"><label>Software Yang Digunakan</label><textarea data-k="sw_utama"></textarea></div>
+ <div><label>Software 3rd Party Open Source (Jika Ada)</label><textarea data-k="sw_oss"></textarea></div>
+ <div><label>Software Berlisensi (Jika Ada): Jenis, Jumlah, Penanggung Biaya</label><textarea data-k="sw_lisensi"></textarea></div>
+ <div class="full"><label>Software Custom (Jika Ada): Fitur Yang Dikembangkan</label><textarea data-k="sw_custom"></textarea></div>
+</div>
+
+<h2>E. Survey Area Project</h2>
+<div class="grid">
+ <div class="full"><label>Nama Area / Line / Machine</label><input type="text" data-k="area_nama"></div>
+ <div class="full"><label>Jenis Area</label><div class="optrow"><label><input type="checkbox" data-k="area_jenis_0"><span>Primary</span></label><label><input type="checkbox" data-k="area_jenis_1"><span>Secondary</span></label><label><input type="checkbox" data-k="area_jenis_2"><span>Produksi</span></label><label><input type="checkbox" data-k="area_jenis_3"><span>Pengemasan</span></label><label><input type="checkbox" data-k="area_jenis_4"><span>Steril</span></label></div></div>
+ <div><label>Pendamping Survey</label><input type="text" data-k="narasumber"></div>
+ <div><label>Surveyor</label><input type="text" data-k="surveyor"></div>
+ <div class="full"><label>Objek Yang Diinspeksi (Jenis, Ukuran, Material)</label><input type="text" data-k="objek"></div>
+ <div class="full"><label>Kecepatan Line</label><div class="speed"><input type="text" data-k="line_speed"><div class="optrow"><label><input type="checkbox" data-k="line_unit_0" data-g="line_unit"><span>Produk / Detik</span></label><label><input type="checkbox" data-k="line_unit_1" data-g="line_unit"><span>Produk / Menit</span></label><label><input type="checkbox" data-k="line_unit_2" data-g="line_unit"><span>Produk / Jam</span></label></div></div></div>
+ <div><label>Luas Area / Dimensi</label><input type="text" data-k="luas"></div>
+ <div><label>Akses Menuju Lokasi</label><input type="text" data-k="akses"></div>
+</div>
+<p class="note" style="margin-top:12px">Ketersediaan utilitas &amp; fasilitas (centang yang tersedia)</p>
+<div class="utl">
+ <div class="urow"><label class="ul"><input type="checkbox" data-k="util_listrik"><span>Sumber Listrik / Tegangan</span></label></div>
+ <div class="urow"><span class="ul">Sinyal Seluler</span><div class="optrow"><label><input type="checkbox" data-k="util_sinyal_0" data-g="util_sinyal"><span>Baik</span></label><label><input type="checkbox" data-k="util_sinyal_1" data-g="util_sinyal"><span>Kurang Baik</span></label><label><input type="checkbox" data-k="util_sinyal_2" data-g="util_sinyal"><span>Tidak Baik</span></label></div></div>
+ <div class="urow"><label class="ul"><input type="checkbox" data-k="util_udara"><span>Udara Bertekanan (Compressed Air)</span></label><div class="dim dbar"><input type="text" data-k="util_udara_bar" inputmode="decimal"><span>bar</span></div></div>
+ <div class="urow"><label class="ul"><input type="checkbox" data-k="util_internet"><span>Jaringan Internet</span></label></div>
+ <div class="urow"><label class="ul"><input type="checkbox" data-k="util_ground"><span>Grounding / Earthing</span></label></div>
+</div>
+<div class="grid" style="margin-top:12px">
+ <div class="full"><label>Detail utilitas (daya listrik, sumber air, provider internet, dll.)</label><textarea data-k="util_detail"></textarea></div>
+ <div class="full"><label>Kebutuhan &amp; harapan client</label><textarea data-k="kebutuhan"></textarea></div>
+ <div class="full"><label>Hasil observasi lapangan</label><textarea data-k="observasi"></textarea></div>
+ <div class="full"><label>Kendala / batasan di lokasi (perizinan, akses alat, jam kerja, lingkungan sekitar)</label><textarea data-k="kendala"></textarea></div>
+</div>
+<p class="note" style="margin-top:12px">Dokumen &amp; data yang sudah diterima (centang)</p>
+<div class="checks" id="c_dok"></div>
+<div class="grid" style="margin-top:12px">
+ <div class="full"><label>Daftar foto / lampiran (nomor, keterangan)</label><textarea data-k="lampiran"></textarea></div>
+ <div class="full"><label>Sketsa lokasi (tulis keterangan, atau tempel sketsa pada versi cetak)</label><textarea data-k="sketsa" style="min-height:110px"></textarea></div>
+</div>
+
+<h2>F. Batasan Masalah &amp; Scope</h2>
+<div class="grid">
+ <div class="full"><label>Scope pekerjaan (termasuk dalam project)</label><textarea data-k="scope_in"></textarea></div>
+ <div class="full"><label>Di luar scope (tidak termasuk dalam project)</label><textarea data-k="scope_out"></textarea></div>
+ <div class="full"><label>Batasan masalah (jenis &amp; ukuran objek, kecepatan line maksimum, akurasi, jenis cacat yang dideteksi, kondisi lingkungan)</label><textarea data-k="batasan"></textarea></div>
+ <div class="full"><label>Asumsi</label><textarea data-k="asumsi"></textarea></div>
+ <div class="full"><label>Tanggung jawab client (listrik, udara bertekanan, jaringan, sampel produk, akses lokasi, dll.)</label><textarea data-k="tgjwb_klien"></textarea></div>
+ <div class="full"><label>Kriteria penerimaan &amp; uji (FAT / SAT), garansi &amp; dukungan purna jual</label><textarea data-k="akseptasi"></textarea></div>
+</div>
+
+<h2>G. Jadwal &amp; Milestone</h2>
+<div class="tw"><table id="t_milestone"></table></div>
+<button class="add" onclick="addRow('milestone')">+ Tambah milestone</button>
+
+<h2>H. Risiko &amp; Isu</h2>
+<div class="tw"><table id="t_risiko"></table></div>
+<button class="add" onclick="addRow('risiko')">+ Tambah risiko</button>
+
+<h2>I. Tindak Lanjut (Action Items)</h2>
+<div class="tw"><table id="t_action"></table></div>
+<button class="add" onclick="addRow('action')">+ Tambah tindakan</button>
+
+<h2>J. Persetujuan</h2>
+<div class="sign">
+ <div><label>Disiapkan oleh</label><div class="sp"></div><input type="text" data-k="ttd1" placeholder="Nama &amp; tanggal"></div>
+ <div><label>Diperiksa oleh</label><div class="sp"></div><input type="text" data-k="ttd2" placeholder="Nama &amp; tanggal"></div>
+ <div><label>Disetujui client</label><div class="sp"></div><input type="text" data-k="ttd3" placeholder="Nama &amp; tanggal"></div>
+</div>
+</main>
+
+<dialog id="dlgList" aria-labelledby="listTtl">
+ <div class="dh"><h2 class="dt" id="listTtl">Daftar Form</h2><button type="button" class="btn" onclick="closeList()">Tutup</button></div>
+ <div class="db">
+  <div class="fa"><button type="button" class="btn pri" onclick="closeList();newForm()">Form baru</button></div>
+  <p class="empty" id="fempty" hidden>Belum ada form tersimpan di perangkat ini. Tutup jendela ini lalu isi formnya. Isian tersimpan otomatis dan muncul di daftar ini.</p>
+  <ul class="flist" id="flist"></ul>
+  <h3>Penyimpanan di GitHub</h3>
+  <p id="ghText"></p>
+  <p id="ghNote" class="note" role="status"></p>
+  <div class="fa">
+   <button type="button" class="btn pri" id="ghConnect" onclick="ghConnectClick()">Sambungkan GitHub</button>
+   <button type="button" class="btn pri" id="ghSyncBtn" onclick="ghSync(true)">Sinkronkan sekarang</button>
+   <button type="button" class="btn" id="ghOff" onclick="ghDisconnect()">Putuskan sambungan</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="dlgGh" class="sm" aria-labelledby="ghTtl">
+ <form id="ghForm" novalidate onsubmit="ghSubmit(event)">
+  <div class="dh"><h2 class="dt" id="ghTtl">Sambungkan GitHub</h2></div>
+  <div class="db">
+   <p>Tiap form disimpan sebagai satu file .json di folder kickoffSurvey-data pada repository GitHub privat milik Anda, supaya daftar form sama di HP dan laptop.</p>
+   <details>
+    <summary>Cara menyiapkan repository dan token</summary>
+    <ol>
+     <li>Buat repository di <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>: pilih Private dan centang Add a README file. Repository data Visiting Report bisa dipakai lagi.</li>
+     <li>Buat fine-grained token di <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">pengaturan token GitHub</a>: Only select repositories (pilih repository tadi), lalu Permissions, Contents: Read and write.</li>
+     <li>Isi nama repository dan token di bawah ini. Cukup sekali di tiap perangkat.</li>
+    </ol>
+   </details>
+   <label for="ghRepo">Repository data (privat)</label>
+   <input type="text" id="ghRepo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="namaakun/namarepository">
+   <label for="ghToken">Token GitHub</label>
+   <input type="password" id="ghToken" autocomplete="off">
+   <p class="note">Token disimpan di browser perangkat ini dan hanya dikirim ke api.github.com.</p>
+   <p class="err" id="ghErr" role="alert"></p>
+  </div>
+  <div class="df"><button type="button" class="btn" onclick="ghCancel()">Batal</button><button type="submit" class="btn pri" id="ghOk">Sambungkan</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgAsk" class="sm" aria-labelledby="askTtl" aria-describedby="askMsg">
+ <div class="dh"><h2 class="dt" id="askTtl"></h2></div>
+ <div class="db"><p id="askMsg"></p></div>
+ <div class="df"><button type="button" class="btn" id="askNo">Batal</button><button type="button" class="btn" id="askAlt" hidden></button><button type="button" class="btn pri" id="askYes">OK</button></div>
+</dialog>
+
+<script>
+var KEY='form_kickoff_survey_v1';
+var TABLES={
+ peserta:{min:6,cols:[['Nama',0],['Jabatan / Instansi',0],['Kontak (HP / Email)',0],['TTD / Paraf','sign']]},
+ milestone:{min:5,cols:[['Tahapan / milestone',0],['Mulai','date'],['Selesai','date'],['Penanggung jawab',0],['Catatan',0]]},
+ risiko:{min:4,cols:[['Risiko / isu',0],['Dampak',['Rendah','Sedang','Tinggi']],['Peluang',['Rendah','Sedang','Tinggi']],['Rencana mitigasi',0],['PIC',0]]},
+ action:{min:6,cols:[['Tindakan',0],['PIC',0],['Batas waktu','date'],['Status',['Belum','Proses','Selesai']],['Catatan',0]]}
+};
+var CHECKS={
+ c_tipe:['Inspection Camera Vision','ID Reader Inspection (Barcode / QR)','System Integration','Lainnya'],
+ c_hw:['Conveyor','Auto Feeder','PLC / Controller','Robot / Gripper','Sensor Tambahan','Tower Lamp / Alarm','Lainnya'],
+ c_dok:['Denah / Gambar Existing','Kontrak / Purchase Order','Kebutuhan Client (User Requirement Specification / URS)','Foto Kondisi Existing Area']
+};
+var DATE_OPTS={};
+function esc(s){return String(s).replace(/"/g,'&quot;')}
+function cellHTML(c){
+ var t=c[1];
+ if(Array.isArray(t)) return '<div class="optrow">'+t.map(function(o){return '<label><input type="checkbox" data-g="c" value="'+o+'"><span>'+o+'</span></label>'}).join('')+'</div>';
+ if(t==='date') return '<input type="date">';
+ if(t==='sign') return '<textarea class="sg" rows="2"></textarea>';
+ return '<textarea rows="1"></textarea>';
+}
+function buildTable(id){
+ var T=TABLES[id],tb=document.getElementById('t_'+id);
+ tb.innerHTML='<thead><tr>'+T.cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'<th class="x"></th></tr></thead><tbody></tbody>';
+}
+function addRow(id,vals){
+ var T=TABLES[id],tr=document.createElement('tr');
+ tr.innerHTML=T.cols.map(function(c){return '<td>'+cellHTML(c)+'</td>'}).join('')+'<td class="x"><button title="Hapus baris" onclick="delRow(this)">&times;</button></td>';
+ document.querySelector('#t_'+id+' tbody').appendChild(tr);
+ if(vals)tr.querySelectorAll('td:not(.x)').forEach(function(td,i){if(vals[i]!=null)cellSet(td,vals[i]);});
+ tr.querySelectorAll('textarea').forEach(grow);
+}
+function cellGet(td){var c=td.querySelectorAll('input[type=checkbox]');if(c.length){var v='';c.forEach(function(x){if(x.checked)v=x.value});return v;}var e=td.querySelector('input,select,textarea');return e?e.value:'';}
+function cellSet(td,v){var c=td.querySelectorAll('input[type=checkbox]');if(c.length){c.forEach(function(x){x.checked=(x.value===v)});return;}var e=td.querySelector('input,select,textarea');if(e)e.value=v;}
+function delRow(b){b.closest('tr').remove();save();}
+function grow(el){el.style.height='auto';el.style.height=Math.max(el.scrollHeight,el.tagName==='TEXTAREA'?30:0)+'px';}
+function growAll(){document.querySelectorAll('textarea').forEach(function(el){if(el.offsetParent)grow(el)})}
+
+var KO=[
+[0,'Perkenalan Tim &amp; Peran Masing-Masing',['Struktur tim &amp; PIC dari MSS dan Client','Peran &amp; tanggung jawab tiap pihak','Kontak utama &amp; jalur eskalasi']],
+[1,'Tujuan &amp; Ruang Lingkup Project',['Tujuan &amp; target hasil project','Jenis inspeksi / pembacaan ID yang dibutuhkan','Jumlah line / station','Batas scope (termasuk / tidak termasuk)']],
+[2,'Deliverables &amp; Kriteria Penerimaan',['Daftar hardware, software &amp; dokumen yang diserahkan','Kriteria akurasi / target deteksi','Metode uji FAT / SAT','Training &amp; manual operasi']],
+[3,'Jadwal &amp; Milestone Utama',['Tahapan project (desain, pengadaan, instalasi, commissioning)','Target tanggal mulai &amp; selesai','Jam kerja &amp; jadwal downtime di lokasi','Lead time hardware']],
+[5,'Prosedur Komunikasi &amp; Pelaporan',['Media komunikasi (WhatsApp / email / meeting)','Frekuensi laporan progress','Jadwal meeting rutin','Alur eskalasi masalah']],
+[6,'Manajemen Perubahan (Change Request)',['Prosedur pengajuan perubahan','Pihak yang berwenang menyetujui','Dampak perubahan ke jadwal &amp; scope']],
+[7,'Risiko &amp; Asumsi Project',['Variasi produk (warna, permukaan, ukuran)','Kecukupan sampel OK / NG','Cahaya sekitar, getaran &amp; debu','Kecepatan line &amp; ruang pemasangan','Integrasi dengan PLC / sistem client','Lead time hardware &amp; perubahan spesifikasi','Akses area &amp; jadwal downtime','Asumsi: utilitas tersedia, produk stabil, tidak ada perubahan layout']],
+[8,'Kebutuhan Akses, Izin &amp; Data Dari Client',['Izin masuk area produksi (K3 / induksi)','Sampel produk OK / NG','Gambar mekanik / layout line','Spesifikasi sinyal PLC / I/O','Akses listrik, udara &amp; jaringan']],
+[9,'Jadwal Survey Lapangan',['Tanggal &amp; waktu survey','Peserta survey dari kedua pihak','Area yang akan disurvey','Data &amp; sampel yang perlu disiapkan']]
+];
+function buildKO(){
+ document.getElementById('t_ko').innerHTML='<thead><tr><th>Dibahas</th><th>Topik Pembahasan</th><th>Poin Yang Dibahas &amp; Catatan</th></tr></thead><tbody>'+KO.map(function(k){
+  var h=k[2].map(function(t,j){return '<label><input type="checkbox" data-k="c_ko_'+k[0]+'_'+j+'"><span>'+t+'</span></label>';}).join('');
+  return '<tr><td><input type="checkbox" data-k="c_ko_'+k[0]+'"></td><td>'+k[1]+'</td><td><div class="hint">'+h+'</div><div class="nl">Catatan Lain:</div><textarea data-k="n_ko_'+k[0]+'" rows="1"></textarea></td></tr>';
+ }).join('')+'</tbody>';
+}
+function buildChecks(){
+ Object.keys(CHECKS).forEach(function(id){
+  document.getElementById(id).innerHTML=CHECKS[id].map(function(t,i){
+   return '<label><input type="checkbox" data-k="'+id+'_'+i+'"><span>'+t+'</span></label>';
+  }).join('');
+ });
+}
+function collect(){
+ var d={f:{},t:{}};
+ document.querySelectorAll('[data-k]').forEach(function(el){
+  d.f[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;
+ });
+ Object.keys(TABLES).forEach(function(id){
+  d.t[id]=[].map.call(document.querySelectorAll('#t_'+id+' tbody tr'),function(tr){
+   return [].map.call(tr.querySelectorAll('td:not(.x)'),cellGet);
+  });
+ });
+ return d;
+}
+function fill(d){
+ d=d||{f:{},t:{}};
+ document.querySelectorAll('[data-k]').forEach(function(el){
+  var v=d.f&&d.f[el.dataset.k];
+  if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v;
+ });
+ Object.keys(TABLES).forEach(function(id){
+  document.querySelector('#t_'+id+' tbody').innerHTML='';
+  var rows=(d.t&&d.t[id])||[];
+  if(id==='peserta')rows=rows.map(function(r){if(r.length===5){r=r.slice();r.splice(2,1);}r=r.slice();if(r[3]==='Ya'||r[3]==='Tidak')r[3]='';return r;});
+  var n=Math.max(rows.length,TABLES[id].min);
+  for(var i=0;i<n;i++)addRow(id,rows[i]);
+ });
+ growAll();
+}
+/* ================= Penyimpanan di perangkat =================
+   Tiap form disimpan terpisah di browser ini: 'd:<id>' isi form, 'idx' ringkasan untuk Daftar Form,
+   'cur' form yang terakhir dibuka. Awalan 'ks:' memisahkannya dari halaman lain di alamat yang sama. */
+var LSP='ks:';
+var LS={
+ get:function(k){try{var s=localStorage.getItem(LSP+k);return s?JSON.parse(s):null;}catch(e){return null;}},
+ set:function(k,v){localStorage.setItem(LSP+k,JSON.stringify(v));},
+ del:function(k){try{localStorage.removeItem(LSP+k);}catch(e){}}
+};
+var index=[];             /* ringkasan tiap form: id, nama, kode, klien, tgl, created, updated, dan tanda sinkron file, sha, repo, supd */
+var cur=null;             /* form yang sedang dibuka: id, created, updated, dan tanda sinkron yang sama */
+var lastText='';          /* isi form saat terakhir disimpan, untuk mengenali perubahan */
+var stash=null,stashAt=0; /* isian yang disisihkan selama cetak formulir kosong */
+var BASE_TITLE=document.title;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hhmm(t){return new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
+function tgl(t){return new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});}
+function str(v){return typeof v==='string'?v.trim().slice(0,200):'';}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function validId(v){return typeof v==='string'&&/^[a-z0-9]{6,40}$/i.test(v);}
+function known(id){return index.find(function(x){return x.id===id;})||null;}
+function setStatus(m,bad){var e=$('status');e.textContent=m;e.className=bad?'bad':'';}
+
+/* Menerima isi file data atau isi penyimpanan. Hasilnya {f,t} yang aman untuk fill(), atau null bila bukan data form ini. */
+function norm(o){
+ if(!o||typeof o!=='object'||Array.isArray(o)||!o.f||typeof o.f!=='object'||Array.isArray(o.f))return null;
+ var f={},t={};
+ Object.keys(o.f).forEach(function(k){
+  var v=o.f[k];
+  if(k==='__proto__'||!/^\w{1,60}$/.test(k))return;
+  if(typeof v==='boolean'||typeof v==='string')f[k]=v;else if(typeof v==='number')f[k]=String(v);
+ });
+ Object.keys(TABLES).forEach(function(id){
+  var rows=o.t&&typeof o.t==='object'?o.t[id]:null;
+  if(Array.isArray(rows))t[id]=rows.filter(Array.isArray).slice(0,300).map(function(r){return r.slice(0,8).map(function(c){return c==null?'':String(c);});});
+ });
+ return {f:f,t:t};
+}
+function isEmpty(d){
+ var f=d.f||{},t=d.t||{};
+ return !Object.keys(f).some(function(k){return f[k]===true||(typeof f[k]==='string'&&f[k].trim());})
+  &&!Object.keys(t).some(function(id){return (t[id]||[]).some(function(r){return (r||[]).some(function(v){return v&&String(v).trim();});});});
+}
+function metaOf(c,d){
+ var f=d.f||{};
+ return {id:c.id,nama:str(f.nama),kode:str(f.kode),klien:str(f.klien),tgl:str(f.tgl_ko),created:c.created,updated:c.updated,file:c.file||'',sha:c.sha||'',repo:c.repo||'',supd:c.supd||0};
+}
+function putMeta(m){var i=index.findIndex(function(x){return x.id===m.id;});if(i<0)index.push(m);else index[i]=m;}
+function fileStem(f,id){
+ var s=[f.kode,f.nama].map(function(x){return String(x||'').trim();}).filter(Boolean).join('_');
+ s=s.replace(/[^A-Za-z0-9_\-]+/g,'-').replace(/^[-_]+/,'').slice(0,80).replace(/[-_]+$/,'');
+ return s||'form-'+id.slice(0,10);
+}
+/* Isi file data: isian form ditambah id dan waktu, supaya perangkat lain mengenali form yang sama. */
+function fileText(c,d){return JSON.stringify({app:'form-kickoff-survey',v:1,id:c.id,created:c.created,updated:c.updated,f:d.f,t:d.t},null,1);}
+
+/* Simpan otomatis. Waktu updated hanya berubah bila isi form benar-benar berubah, karena waktu itu dipakai
+   untuk tahu form mana yang belum sama dengan GitHub. Form baru yang masih kosong belum masuk Daftar Form. */
+function save(){
+ if(stash||!cur)return;
+ var d=collect(),text=JSON.stringify(d);
+ if(text===lastText)return;
+ if(!known(cur.id)&&isEmpty(d)){lastText=text;renderState();return;}
+ cur.updated=Date.now();
+ ghFlash='';
+ try{
+  LS.set('d:'+cur.id,{id:cur.id,created:cur.created,updated:cur.updated,f:d.f,t:d.t});
+  putMeta(metaOf(cur,d));LS.set('idx',index);LS.set('cur',cur.id);
+  lastText=text;
+  setStatus('Tersimpan otomatis di perangkat ini '+hhmm(cur.updated)+'.');
+ }catch(e){setStatus('Penyimpanan browser penuh atau tidak tersedia. Pakai Ekspor data (.json) di menu Lainnya supaya isian tidak hilang.',true);}
+ renderState();
+}
+function openDoc(id){
+ var m=validId(id)?known(id):null,d=m?norm(LS.get('d:'+id)):null;
+ if(!m||!d)return false;
+ cur={id:m.id,created:m.created||Date.now(),updated:m.updated||0,file:m.file||'',sha:m.sha||'',repo:m.repo||'',supd:m.supd||0};
+ fill(d);lastText=JSON.stringify(collect());
+ try{LS.set('cur',id);}catch(e){}
+ ghErr='';ghFlash='';
+ renderState();
+ return true;
+}
+function newForm(){
+ cur={id:newId(),created:Date.now(),updated:0,file:'',sha:'',repo:'',supd:0};
+ fill(null);lastText=JSON.stringify(collect());
+ LS.del('cur');ghErr='';ghFlash='';
+ setStatus('Form baru. Isian tersimpan otomatis di perangkat ini.');
+ renderState();window.scrollTo(0,0);
+}
+/* Isian dari versi form sebelumnya (satu form per browser) dijadikan form pertama di daftar. */
+function migrate(){
+ if(LS.get('mig'))return;
+ try{
+  var old=norm(JSON.parse(localStorage.getItem(KEY)||'null'));
+  if(old&&!isEmpty(old)){
+   var now=Date.now(),c={id:newId(),created:now,updated:now,file:'',sha:'',repo:'',supd:0};
+   LS.set('d:'+c.id,{id:c.id,created:now,updated:now,f:old.f,t:old.t});
+   putMeta(metaOf(c,old));LS.set('idx',index);LS.set('cur',c.id);
+  }
+  LS.set('mig',1);
+ }catch(e){}
+}
+function renderState(){
+ var n=document.querySelector('[data-k=nama]').value.trim(),g=$('ghState'),t=ghStateText();
+ $('docName').textContent=n||'Form baru, belum ada nama project';
+ if(g.textContent!==t)g.textContent=t;
+ g.className=ghErr||(gh&&ghMsgBad&&!ghBusy&&!ghJobs)?'bad':'';
+ $('btnGh').disabled=ghBusy;
+}
+function renderAll(){renderState();if($('dlgList').open)renderList();}
+function menu(fn){$('more').open=false;fn();}
+
+/* ---------- Ekspor, impor, kosongkan ---------- */
+function exportJSON(){
+ var d=collect(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([fileText(cur,d)],{type:'application/json'}));
+ a.href=url;a.download='kickoff-survey-'+fileStem(d.f,cur.id)+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},10000);
+}
+function pickImport(){$('imp').click();}
+/* File yang diimpor menjadi form tersendiri di daftar. Bila form yang sama sudah ada di perangkat ini, pemakai ditanya dulu. */
+function importJSON(inp){
+ var file=inp.files[0];if(!file)return;
+ var r=new FileReader();
+ r.onerror=function(){tell('File tidak bisa dibuka','Browser gagal membaca file itu. Coba pilih filenya sekali lagi.');};
+ r.onload=async function(){
+  var obj=null,d=null;
+  try{obj=JSON.parse(r.result);d=norm(obj);}catch(e){d=null;}
+  if(!d){await tell('File tidak bisa dibuka','File itu bukan file data Form Kick Off & Survey.');return;}
+  if(isEmpty(d)){await tell('File kosong','File itu tidak berisi isian form.');return;}
+  var id=validId(obj.id)?obj.id:'',m=id?known(id):null;
+  if(m&&!await ask('Form ini sudah ada di daftar','Form "'+(m.nama||'Tanpa nama project')+'" sudah ada di perangkat ini. Timpa isinya dengan isi file?','Timpa','Batal',true))return;
+  cur=m?{id:m.id,created:m.created,updated:m.updated,file:m.file,sha:m.sha,repo:m.repo,supd:m.supd}
+   :{id:id||newId(),created:+obj.created||Date.now(),updated:0,file:'',sha:'',repo:'',supd:0};
+  fill(d);lastText='';ghErr='';
+  save();
+  closeList();window.scrollTo(0,0);
+  if(lastText)setStatus('Data berhasil diimpor dan tersimpan di perangkat ini.');
+ };
+ r.readAsText(file);inp.value='';
+}
+async function resetAll(){
+ if(!await ask('Kosongkan form ini?','Seluruh isian form yang sedang dibuka dihapus. Tindakan ini tidak bisa dibatalkan.','Kosongkan','Batal',true))return;
+ fill(null);save();
+}
+
+/* ---------- Jendela tanya dan pemberitahuan ---------- */
+var askDone=null;
+/* Hasil: true (tombol utama), false (batal), atau 'alt' (tombol pilihan kedua, bila ada). */
+function ask(title,msg,yes,no,danger,alt){
+ return new Promise(function(res){
+  var d=$('dlgAsk'),y=$('askYes'),n=$('askNo'),a=$('askAlt');
+  if(askDone)askDone(false);
+  $('askTtl').textContent=title;$('askMsg').textContent=msg;
+  y.textContent=yes||'OK';y.className='btn '+(danger?'dng':'pri');
+  n.textContent=no||'Batal';n.hidden=no===false;
+  a.textContent=alt||'';a.hidden=!alt;
+  askDone=function(v){askDone=null;if(d.open)d.close();res(v);};
+  d.showModal();
+  (no===false?y:n).focus();
+ });
+}
+function tell(title,msg){return ask(title,msg,'OK',false);}
+$('askYes').onclick=function(){if(askDone)askDone(true);};
+$('askNo').onclick=function(){if(askDone)askDone(false);};
+$('askAlt').onclick=function(){if(askDone)askDone('alt');};
+$('dlgAsk').addEventListener('cancel',function(e){e.preventDefault();if(askDone)askDone(false);});
+/* Peristiwa close datang terlambat. Bila jendela sudah dibuka lagi untuk pertanyaan berikutnya, peristiwa itu diabaikan. */
+$('dlgAsk').addEventListener('close',function(){if(askDone&&!$('dlgAsk').open)askDone(false);});
+
+/* ---------- Cetak / PDF ---------- */
+/* Judul halaman menjadi nama file PDF. Tiap textarea diberi salinan teks biasa (.pm) yang tingginya mengikuti isi
+   pada lebar kertas, karena tinggi textarea dihitung dari lebar layar dan bisa memotong tulisan saat dicetak. */
+function clearMirrors(){
+ document.querySelectorAll('.pm').forEach(function(e){e.remove();});
+ document.querySelectorAll('textarea.hm').forEach(function(t){t.classList.remove('hm');});
+}
+function prepPrint(){
+ var f=collect().f,p=[f.kode,f.nama].map(function(x){return String(x||'').trim();}).filter(Boolean).join(' - ');
+ document.title=stash?'Form Kick Off & Survey (kosong)':'Kick Off & Survey'+(p?' - '+p:'');
+ clearMirrors();
+ document.querySelectorAll('#form textarea').forEach(function(t){
+  var m=el('div','pm',t.value);
+  m.style.minHeight=getComputedStyle(t).minHeight;
+  t.classList.add('hm');t.after(m);
+ });
+}
+function endPrint(){
+ document.title=BASE_TITLE;clearMirrors();
+ document.body.classList.remove('blankprint');
+ if(stash){var s=stash;stash=null;fill(s);}
+}
+function doPrint(blank){
+ if(stash)endPrint();
+ if(blank){
+  save();
+  stash=collect();stashAt=Date.now();fill(null);
+  Object.keys(TABLES).forEach(function(id){for(var i=0;i<4;i++)addRow(id);});
+  document.body.classList.add('blankprint');
+ }else growAll();
+ setTimeout(function(){prepPrint();window.print();},50);
+}
+window.addEventListener('beforeprint',prepPrint);
+window.addEventListener('afterprint',endPrint);
+/* Jaga-jaga bila browser tidak mengirim afterprint: isian dikembalikan begitu form disentuh lagi. */
+['pointerdown','keydown'].forEach(function(ev){
+ document.addEventListener(ev,function(){if(stash&&Date.now()-stashAt>1500)endPrint();},true);
+});
+
+/* ---------- Daftar Form ---------- */
+function openList(){
+ var d=$('dlgList');
+ renderList();
+ if(!d.open)d.showModal();
+ if(gh&&!ghJobs&&Date.now()-ghLast>60000)ghSync(false,true);
+}
+function closeList(){var d=$('dlgList');if(d.open)d.close();}
+function renderList(){
+ var ul=$('flist'),items=index.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0);});
+ ul.textContent='';
+ $('fempty').hidden=items.length>0;
+ items.forEach(function(m){
+  var li=el('li'),info=el('div','fi'),act=el('div','fa'),isOpen=!!cur&&cur.id===m.id,nm=m.nama||'Tanpa nama project',parts=[];
+  if(m.kode)parts.push(m.kode);
+  if(m.klien)parts.push(m.klien);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(m.tgl))parts.push('Kick off '+m.tgl.split('-').reverse().join('/'));
+  if(m.updated)parts.push('Diubah '+tgl(m.updated)+' '+hhmm(m.updated));
+  if(gh)parts.push(!mine(m)?'Belum di GitHub':m.updated!==m.supd?'Ada perubahan belum dikirim':'Sudah di GitHub');
+  info.appendChild(el('div','fn',nm+(isOpen?' (sedang dibuka)':'')));
+  info.appendChild(el('div','fm',parts.join(' · ')));
+  var b1=el('button','btn',isOpen?'Kembali ke form':'Buka'),b2=el('button','btn','Hapus');
+  b1.type=b2.type='button';
+  b1.setAttribute('aria-label',(isOpen?'Kembali ke form ':'Buka ')+nm);
+  b2.setAttribute('aria-label','Hapus '+nm);
+  b1.onclick=async function(){
+   if(!isOpen&&!openDoc(m.id)){await tell('Form tidak bisa dibuka','Isi form ini tidak ditemukan di penyimpanan browser.');return;}
+   closeList();window.scrollTo(0,0);
+  };
+  b2.onclick=function(){deleteDoc(m.id);};
+  act.appendChild(b1);act.appendChild(b2);
+  li.appendChild(info);li.appendChild(act);ul.appendChild(li);
+ });
+ renderGh();
+}
+async function deleteDoc(id){
+ var m=known(id);
+ if(!m)return;
+ if(ghJobs>0){await tell('Sinkron sedang berjalan','Tunggu sinkron GitHub selesai, lalu coba lagi.');return;}
+ var onGh=mine(m),nm=m.nama||'Tanpa nama project';
+ if(!await ask('Hapus form ini?','Form "'+nm+'" dihapus dari perangkat ini'+(onGh?' dan dari GitHub, jadi hilang juga di perangkat lain':'')+'. Tindakan ini tidak bisa dibatalkan.','Hapus','Batal',true))return;
+ LS.del('d:'+id);
+ index=index.filter(function(x){return x.id!==id;});
+ try{LS.set('idx',index);}catch(e){}
+ if(onGh){
+  ghQueue.push({repo:m.repo,file:m.file,sha:m.sha});
+  try{LS.set('ghq',ghQueue);}catch(e){}
+  ghJobs++;
+  ghLocked(async function(){try{await ghReady();await ghFlush();}catch(e){}finally{ghJobs--;renderAll();}});
+ }
+ if(cur&&cur.id===id)newForm();
+ renderAll();
+}
+
+/* ================= Penyimpanan di GitHub =================
+   Tiap form disimpan sebagai satu file .json di folder kickoffSurvey-data pada repository privat milik pemakai,
+   supaya daftar form sama di perangkat mana pun. Token hanya dikirim ke api.github.com.
+   Sebuah form dianggap sama dengan GitHub bila file, sha, dan repo terisi dan updated sama dengan supd. */
+var GH_API='https://api.github.com',GH_DIR='kickoffSurvey-data';
+var gh=null;        /* { repo, token, branch } bila sudah disambungkan */
+var ghQueue=[];     /* file yang formnya sudah dihapus di sini tetapi belum terhapus di GitHub: { repo, file, sha } */
+var ghChain=Promise.resolve(); /* pekerjaan GitHub dijalankan satu per satu */
+var ghJobs=0,ghLast=0,ghMsg='',ghMsgBad=false,ghAuthBad=false,ghBusy=false;
+var ghErr='',ghFlash='',ghSaved=null; /* keterangan di bilah atas: kesalahan simpan, hasil sinkron terakhir, simpan terakhir */
+var ghSkip=new Map(); /* file di folder data yang ternyata bukan file form: nama -> sha, supaya tidak diambil berulang */
+function ghLocked(fn){var p=ghChain.then(fn);ghChain=p.catch(function(){});return p;}
+function ghFail(status,message){var e=new Error(message||'GitHub '+status);e.status=status;return e;}
+function mine(m){return !!(gh&&m&&m.sha&&m.file&&m.repo===gh.repo);}
+function unsynced(m){return !mine(m)||m.updated!==m.supd;}
+function ghPath(name,c){return '/repos/'+(c||gh).repo+'/contents/'+GH_DIR+'/'+encodeURIComponent(name);}
+function b64utf8(text){
+ var u=new TextEncoder().encode(text),s='',i;
+ for(i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+ return btoa(s);
+}
+async function ghCall(method,path,body,raw,cfg){
+ var c=cfg||gh;
+ if(!c)throw ghFail('off');
+ var headers={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28'};
+ var opt={method:method,headers:headers,cache:'no-store'},res;
+ if(body){headers['Content-Type']='application/json';opt.body=JSON.stringify(body);}
+ try{res=await fetch(GH_API+path,opt);}catch(e){throw ghFail(0);}
+ if(!res.ok){
+  var msg='';
+  try{msg=String((await res.json()).message||'');}catch(e){msg='';}
+  throw ghFail(res.status,msg);
+ }
+ if(raw)return res.text();
+ try{return await res.json();}catch(e){return null;}
+}
+function ghWhy(e,repoName){
+ var s=e&&e.status,repo=repoName||(gh?gh.repo:'');
+ if(s===0)return 'Tidak bisa menghubungi GitHub. Periksa sambungan internet, lalu coba lagi.';
+ if(s===401)return 'Token ditolak GitHub, mungkin salah ketik atau sudah kedaluwarsa.';
+ if(s===404)return 'Repository '+repo+' tidak ditemukan dengan token ini. Periksa namanya, dan pastikan token diberi akses ke repository itu.';
+ if(s===403||s===429)return /rate limit/i.test(e.message||'')
+  ?'GitHub sedang membatasi jumlah permintaan. Coba lagi beberapa menit lagi.'
+  :'GitHub menolak permintaan ini. Pastikan token punya izin Contents: Read and write untuk repository '+repo+'.';
+ if(s==='public')return 'Repository '+repo+' terbuka untuk umum. Form berisi nama client, PIC, dan kontak, jadi hanya disimpan di repository privat.';
+ if(s==='pages')return 'Repository '+repo+' memakai GitHub Pages, jadi isinya bisa dibuka lewat alamat web. Pakai repository privat lain yang tidak memakai Pages.';
+ if(s==='conflict'||s===409||s===422)return 'File di GitHub berubah saat form ini dikirim. Tekan Simpan ke GitHub sekali lagi.';
+ if(s===413)return 'Form ini terlalu besar untuk dikirim ke GitHub.';
+ if(s==='off')return 'Sambungan GitHub sudah diputus.';
+ if(typeof s==='number')return 'GitHub menjawab dengan kesalahan '+s+'. Coba lagi beberapa saat lagi.';
+ return 'Terjadi kesalahan saat memproses data GitHub ('+(e&&e.message||e)+'). Coba lagi.';
+}
+/* Repository data harus privat dan tidak dipublikasikan lewat Pages. Diperiksa lagi setiap kali akan dipakai. */
+async function ghCheck(c){
+ var info=await ghCall('GET','/repos/'+c.repo,null,false,c);
+ if(!info||info.private!==true)throw ghFail('public');
+ if(info.has_pages)throw ghFail('pages');
+ return info;
+}
+async function ghReady(){
+ if(!gh)throw ghFail('off');
+ var info=await ghCheck(gh);
+ ghAuthBad=false;
+ if(typeof info.default_branch==='string'&&info.default_branch&&info.default_branch!==gh.branch){
+  gh.branch=info.default_branch;
+  try{LS.set('gh',gh);}catch(e){}
+ }
+}
+/* Daftar file .json di folder data: nama -> sha. complete false bila GitHub memotong daftarnya. */
+async function ghList(){
+ var out,files=new Map();
+ try{out=await ghCall('GET','/repos/'+gh.repo+'/git/trees/'+gh.branch.split('/').map(encodeURIComponent).join('/')+'?recursive=1');}
+ catch(e){
+  if(e.status===409)return {files:files,complete:true}; /* repository masih kosong */
+  throw e;
+ }
+ (out&&Array.isArray(out.tree)?out.tree:[]).forEach(function(t){
+  if(!t||t.type!=='blob'||typeof t.path!=='string'||typeof t.sha!=='string'||t.path.indexOf(GH_DIR+'/')!==0)return;
+  var name=t.path.slice(GH_DIR.length+1);
+  if(name.indexOf('/')<0&&/\.json$/i.test(name))files.set(name,t.sha);
+ });
+ return {files:files,complete:!(out&&out.truncated)};
+}
+async function ghFlush(){
+ if(!gh||!ghQueue.length)return;
+ for(const q of ghQueue.slice()){
+  if(q.repo===gh.repo){
+   try{await ghCall('DELETE',ghPath(q.file),{message:'Hapus '+q.file,sha:q.sha});}
+   catch(e){
+    /* 404: file sudah tidak ada. 409 atau 422: isinya sudah diubah dari perangkat lain, jadi dibiarkan. Selain itu dicoba lagi nanti. */
+    if(e.status!==404&&e.status!==409&&e.status!==422)break;
+   }
+  }
+  ghQueue=ghQueue.filter(function(x){return x!==q;});
+ }
+ try{LS.set('ghq',ghQueue);}catch(e){}
+}
+/* Mengirim satu form. files adalah daftar file di GitHub saat ini dan ikut diperbarui.
+   Hasil: { file, sha }, null bila pemakai batal, atau { pull, file, sha } bila pemakai memilih isi dari GitHub. */
+async function ghPush(r,text,stem,files,mayAsk){
+ var repo=gh.repo,own=!!(r.sha&&r.file&&r.repo===repo);
+ /* Nama file lama dipakai terus selama masih cocok dengan kode dan nama project. */
+ var keep=own&&r.file.indexOf(stem)===0&&/^(-\d+)?\.json$/.test(r.file.slice(stem.length));
+ var name=r.file,sha='';
+ if(keep){
+  var now=files.get(name);
+  if(now===r.sha)sha=now;
+  else if(now!==undefined){
+   if(!mayAsk)throw ghFail('conflict');
+   var a=await ask('File di GitHub sudah berubah','File '+name+' diubah dari perangkat lain setelah form ini terakhir disinkronkan. Pilih isi mana yang dipakai.','Pakai isi perangkat ini','Batal',false,'Ambil isi dari GitHub');
+   if(a==='alt')return {pull:true,file:name,sha:now};
+   if(!a)return null;
+   sha=now;
+  }
+ }else{
+  name=stem+'.json';
+  for(var n=2;files.has(name);n++)name=stem+'-'+n+'.json';
+ }
+ var body={message:(sha?'Update ':'Simpan ')+name,content:b64utf8(text)};
+ if(sha)body.sha=sha;
+ var out=await ghCall('PUT',ghPath(name),body),got=out&&out.content&&typeof out.content.sha==='string'?out.content.sha:'';
+ if(!got)throw ghFail('reply','jawaban GitHub tidak lengkap');
+ files.set(name,got);
+ if(own&&!keep&&files.get(r.file)===r.sha){
+  /* Kode atau nama project berubah, jadi file lama diganti file dengan nama baru. */
+  files.delete(r.file);
+  ghQueue.push({repo:repo,file:r.file,sha:r.sha});
+  await ghFlush();
+ }
+ return {file:name,sha:got};
+}
+/* Mencatat tanda sinkron tanpa menyentuh isi form dan tanpa mengubah waktu updated. */
+function setMarks(id,mk){
+ var m=known(id);
+ if(cur&&cur.id===id)Object.assign(cur,mk);
+ if(m)Object.assign(m,mk);
+ try{LS.set('idx',index);}catch(e){}
+}
+/* Memasang isi file dari GitHub sebagai form id. Hasil false bila penyimpanan browser menolak. */
+function applyRemote(id,name,sha,repo,obj,d,created){
+ var now=Date.now(),upd=+obj.updated||now;
+ var c={id:id,created:+obj.created||created||now,updated:upd,file:name,sha:sha,repo:repo,supd:upd};
+ try{LS.set('d:'+id,{id:id,created:c.created,updated:upd,f:d.f,t:d.t});}catch(e){return false;}
+ putMeta(metaOf(c,d));
+ if(cur&&cur.id===id){cur=c;fill(d);lastText=JSON.stringify(collect());}
+ return true;
+}
+async function doSync(pushAll){
+ const s={got:0,sent:0,gone:0,kept:0,conflict:0,bad:0,full:0,part:false};
+ await ghReady();
+ await ghFlush();
+ const repo=gh.repo,L=await ghList(),files=L.files;
+ s.part=!L.complete;
+ const own=function(m){return !!(m.sha&&m.file&&m.repo===repo);};
+ const isCur=function(id){return !!cur&&cur.id===id;};
+ /* Form yang sedang dibuka hanya diganti dari GitHub bila tidak ada isian yang belum sama dengan GitHub. */
+ const curBusy=function(){return !!stash||JSON.stringify(collect())!==lastText||cur.updated!==cur.supd;};
+ const pending=new Set(ghQueue.filter(function(q){return q.repo===repo;}).map(function(q){return q.file+'|'+q.sha;}));
+ const clash=new Set();
+ try{
+  /* 1. Ambil file yang baru atau berubah di GitHub. */
+  for(const [name,sha] of files){
+   let m=index.find(function(x){return own(x)&&x.file===name;});
+   if(m&&m.sha===sha)continue;
+   if(!m&&pending.has(name+'|'+sha))continue;
+   if(m&&m.updated!==m.supd){clash.add(m.id);s.conflict++;continue;}
+   if(ghSkip.get(name)===sha){s.bad++;continue;} /* sudah pernah diambil dan ternyata bukan file data */
+   let text,obj=null,d=null;
+   try{text=await ghCall('GET',ghPath(name),null,true);}
+   catch(e){if(e.status===404)continue;throw e;}
+   try{obj=JSON.parse(text);d=norm(obj);}catch(e){d=null;}
+   if(!d){ghSkip.set(name,sha);s.bad++;continue;}
+   const fid=validId(obj.id)?obj.id:'';
+   if(!m&&fid){
+    /* Form yang sama diberi nama file baru dari perangkat lain: file lamanya sudah tidak ada di GitHub. */
+    const x=known(fid);
+    if(x&&own(x)&&!files.has(x.file)&&x.updated===x.supd)m=x;
+   }
+   const id=m?m.id:fid&&!known(fid)&&!isCur(fid)?fid:newId();
+   if(isCur(id)&&curBusy()){clash.add(id);s.conflict++;continue;}
+   if(applyRemote(id,name,sha,repo,obj,d,m?m.created:0))s.got++;else s.full++;
+  }
+
+  /* 2. Form yang filenya sudah tidak ada di GitHub. Dihapus di sini hanya bila daftar file lengkap dan form itu
+        tidak diubah di perangkat ini. Folder yang mendadak kosong padahal di sini ada beberapa form dianggap
+        kecelakaan (repository dikosongkan atau dibuat ulang): form dipertahankan dan dianggap belum tersimpan. */
+  if(L.complete){
+   const lost=index.filter(function(x){return own(x)&&!files.has(x.file);}),wiped=!files.size&&lost.length>1;
+   lost.forEach(function(m){
+    if(!wiped&&m.updated===m.supd&&!(isCur(m.id)&&curBusy())){
+     LS.del('d:'+m.id);
+     index=index.filter(function(x){return x.id!==m.id;});
+     s.gone++;
+     if(isCur(m.id))newForm();
+    }else{setMarks(m.id,{sha:'',supd:0});s.kept++;}
+   });
+  }
+
+  /* 3. Kirim form yang belum ada di GitHub atau sudah berubah di sini. */
+  if(pushAll){
+   for(const m of index.slice()){
+    if((own(m)&&m.updated===m.supd)||clash.has(m.id)||!known(m.id))continue;
+    const rec=LS.get('d:'+m.id),d=norm(rec);
+    if(!d)continue;
+    const upd=+rec.updated||m.updated;
+    const c={id:m.id,created:+rec.created||m.created,updated:upd,file:m.file,sha:m.sha,repo:m.repo};
+    let out;
+    try{out=await ghPush(c,fileText(c,d),fileStem(d.f,m.id),files,false);}
+    catch(e){if(e.status==='conflict'||e.status===409||e.status===422){s.conflict++;continue;}throw e;}
+    setMarks(m.id,{file:out.file,sha:out.sha,repo:repo,supd:upd});
+    s.sent++;
+   }
+  }
+ }finally{
+  try{LS.set('idx',index);}catch(e){}
+ }
+ return s;
+}
+function syncText(s){
+ var p=[];
+ if(s.got)p.push(s.got+' form diambil dari GitHub.');
+ if(s.sent)p.push(s.sent+' form dikirim ke GitHub.');
+ if(s.gone)p.push(s.gone+' form dihapus karena filenya sudah dihapus di GitHub.');
+ if(s.kept&&!s.sent)p.push(s.kept+' form tidak lagi ada filenya di GitHub. Form itu dipertahankan di perangkat ini, tekan Sinkronkan sekarang untuk mengirimnya lagi.');
+ if(s.conflict)p.push(s.conflict+' form berubah di perangkat ini dan di GitHub sekaligus, jadi dibiarkan. Buka form itu lalu tekan Simpan ke GitHub untuk memilih isi yang dipakai.');
+ if(s.bad)p.push(s.bad+' file di folder itu bukan file data form ini dan dilewati.');
+ if(s.full)p.push(s.full+' form tidak bisa diambil karena penyimpanan browser penuh.');
+ if(s.part)p.push('Daftar file dari GitHub tidak lengkap, jadi form yang dihapus di GitHub belum ikut dihapus di sini.');
+ return 'Sinkron '+hhmm(Date.now())+'. '+(p.length?p.join(' '):'Tidak ada perubahan.');
+}
+/* Ringkasan satu baris untuk bilah atas. Kosong bila tidak ada yang perlu diketahui pemakai. */
+function syncShort(s){
+ var p=[];
+ if(s.got)p.push(s.got+' form diambil dari GitHub');
+ if(s.gone)p.push(s.gone+' form dihapus mengikuti GitHub');
+ if(s.kept)p.push(s.kept+' form tidak lagi ada di GitHub');
+ if(s.conflict)p.push(s.conflict+' form berbeda dengan isi di GitHub');
+ if(s.full)p.push(s.full+' form gagal diambil');
+ return p.length?'Sinkron '+hhmm(Date.now())+': '+p.join(', ')+'. Rincian ada di Daftar Form.':'';
+}
+/* pushAll: kirim juga semua form yang belum sama. auto: dijalankan sendiri oleh halaman, jadi gagal tanpa internet bukan kesalahan. */
+function ghSync(pushAll,auto){
+ if(!gh)return Promise.resolve();
+ ghJobs++;ghErr='';
+ renderAll();
+ return ghLocked(async function(){
+  try{
+   if(!gh)return;
+   if(auto&&navigator.onLine===false)throw ghFail(0);
+   var s=await doSync(pushAll);
+   ghMsg=syncText(s);ghMsgBad=false;ghLast=Date.now();
+   ghFlash=syncShort(s);
+  }catch(e){
+   if(e&&e.status===401)ghAuthBad=true;
+   ghMsgBad=!(auto&&e&&e.status===0);
+   ghMsg=!ghMsgBad?'Belum bisa menghubungi GitHub. Form di perangkat ini tetap bisa dipakai, sinkron dicoba lagi saat ada internet.'
+    :ghWhy(e)+(e&&e.status===401?' Buat token baru di GitHub, lalu tekan Ganti token di Daftar Form.':'');
+  }finally{
+   ghJobs--;
+   renderAll();
+  }
+ });
+}
+/* Keterangan GitHub di bilah atas untuk form yang sedang dibuka. */
+function ghStateText(){
+ if(ghErr)return ghErr;
+ if(!gh)return 'GitHub belum disambungkan.';
+ if(ghBusy)return 'Menyimpan ke GitHub...';
+ if(ghJobs>0)return 'Menyinkronkan dengan GitHub...';
+ if(ghMsgBad)return ghMsg;
+ if(ghFlash)return ghFlash;
+ if(!mine(cur))return 'Form ini belum disimpan ke GitHub.';
+ if(cur.updated!==cur.supd)return 'Ada perubahan yang belum disimpan ke GitHub.';
+ return ghSaved&&ghSaved.id===cur.id?ghSaved.text:'Sama dengan GitHub: '+cur.file;
+}
+function renderGh(){
+ var on=!!gh,busy=ghJobs>0,n=on?index.filter(unsynced).length:0,note=$('ghNote'),cb=$('ghConnect'),sb=$('ghSyncBtn');
+ var text=busy?'Menyinkronkan dengan GitHub...':on?ghMsg:'';
+ $('ghText').textContent=!on?'Belum tersambung. Sambungkan ke repository GitHub privat supaya daftar form sama di HP dan laptop. Tiap form disimpan sebagai satu file .json di folder '+GH_DIR+'.'
+  :'Tersambung ke '+gh.repo+', folder '+GH_DIR+'.'+(n?' '+n+' form di perangkat ini belum sama dengan GitHub. Tekan Sinkronkan sekarang untuk mengirimnya.':'');
+ if(note.textContent!==text)note.textContent=text;
+ note.className=on&&ghMsgBad&&!busy?'err':'note';
+ cb.hidden=on&&!ghAuthBad;
+ cb.textContent=on?'Ganti token':'Sambungkan GitHub';
+ sb.hidden=!on;sb.disabled=busy;
+ sb.textContent=busy?'Menyinkronkan...':'Sinkronkan sekarang';
+ $('ghOff').hidden=!on;
+}
+/* Tombol Simpan ke GitHub: mengirim form yang sedang dibuka. */
+async function saveGh(){
+ if(ghBusy||stash)return;
+ save();
+ var d=collect();
+ if(isEmpty(d)){await tell('Form masih kosong','Isi form dulu, lalu tekan Simpan ke GitHub.');return;}
+ ghBusy=true;ghErr='';ghFlash='';
+ try{
+  if(!gh){
+   if(!await ghDialog())return;
+   ghSync(false);
+  }
+  /* Isi file disusun sekarang. Ketikan sesudah ini tidak ikut terkirim dan tetap ditandai belum tersimpan. */
+  var c=cur,repo='';
+  if(!c.updated)c.updated=Date.now();
+  var upd=c.updated,text=fileText(c,d),stem=fileStem(d.f,c.id);
+  renderState();
+  var out=await ghLocked(async function(){
+   await ghReady();
+   repo=gh.repo;
+   var files=(await ghList()).files;
+   if(c.sha&&c.file&&c.repo===repo&&upd===c.supd&&files.get(c.file)===c.sha)return {file:c.file,sha:c.sha};
+   var res=await ghPush(c,text,stem,files,true);
+   if(res&&res.pull){
+    var obj=JSON.parse(await ghCall('GET',ghPath(res.file),null,true)),rd=norm(obj);
+    if(!rd)throw ghFail('reply','file di GitHub bukan file data form ini');
+    if(!applyRemote(c.id,res.file,res.sha,repo,obj,rd,c.created))throw ghFail('reply','penyimpanan browser penuh');
+   }
+   return res;
+  });
+  if(!out)return;
+  if(out.pull){ghFlash='Isi form diambil dari GitHub: '+out.file;return;}
+  setMarks(c.id,{file:out.file,sha:out.sha,repo:repo,supd:upd});
+  ghSaved={id:c.id,text:'Tersimpan di GitHub '+hhmm(Date.now())+': '+out.file};
+ }catch(e){
+  if(e&&e.status===401)ghAuthBad=true;
+  ghErr=ghWhy(e)+(e&&e.status===401?' Buat token baru di GitHub, lalu tekan Ganti token di Daftar Form.':'');
+ }finally{
+  ghBusy=false;
+  renderAll();
+ }
+}
+/* Jendela sambungan. Hasilnya true bila repository dan token diterima GitHub. */
+var ghDlgDone=null,ghChecking=false;
+function ghDialog(){
+ return new Promise(function(res){
+  var d=$('dlgGh'),done=false;
+  $('ghRepo').value=gh?gh.repo:'';
+  $('ghToken').value='';
+  $('ghErr').textContent='';
+  $('ghRepo').removeAttribute('aria-invalid');$('ghToken').removeAttribute('aria-invalid');
+  ghDlgDone=function(v){if(done)return;done=true;ghDlgDone=null;$('ghToken').value='';if(d.open)d.close();res(v);};
+  d.showModal();
+  (gh?$('ghToken'):$('ghRepo')).focus();
+ });
+}
+function ghCancel(){if(ghDlgDone)ghDlgDone(false);}
+$('dlgGh').addEventListener('cancel',function(e){e.preventDefault();ghCancel();});
+$('dlgGh').addEventListener('close',function(){if(!$('dlgGh').open)ghCancel();});
+function ghConnectClick(){ghDialog().then(function(ok){if(ok)ghSync(false);renderAll();});}
+async function ghSubmit(e){
+ e.preventDefault();
+ var fin=ghDlgDone;
+ if(ghChecking||!fin)return;
+ var er=$('ghErr'),ok=$('ghOk'),elRepo=$('ghRepo'),elTok=$('ghToken');
+ var fail=function(msg,field,mark){er.textContent=msg;if(mark!==false)field.setAttribute('aria-invalid','true');field.focus();};
+ elRepo.removeAttribute('aria-invalid');elTok.removeAttribute('aria-invalid');
+ var repo=elRepo.value.trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'');
+ var token=elTok.value.replace(/\s+/g,'');
+ if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/.test(repo))return fail('Isi repository dengan bentuk namaakun/namarepository.',elRepo);
+ if(!token)return fail('Isi token GitHub.',elTok);
+ var host=location.hostname.toLowerCase();
+ if(/\.github\.io$/.test(host)&&repo.toLowerCase()===host.split('.')[0]+'/'+(location.pathname.split('/')[1]||'').toLowerCase())
+  return fail('Itu repository tempat halaman ini dipasang dan isinya terbuka untuk umum. Buat repository privat lain khusus untuk data form.',elRepo);
+ ghChecking=true;
+ ok.disabled=true;ok.textContent='Memeriksa...';er.textContent='';
+ try{
+  var info=await ghCheck({repo:repo,token:token});
+  if(ghDlgDone!==fin)return; /* jendela sudah ditutup selagi diperiksa */
+  await ghLocked(async function(){
+   gh={repo:typeof info.full_name==='string'&&info.full_name?info.full_name:repo,token:token,branch:typeof info.default_branch==='string'&&info.default_branch?info.default_branch:'main'};
+   ghAuthBad=false;ghMsg='';ghMsgBad=false;
+   try{LS.set('gh',gh);}catch(err){} /* bila penyimpanan menolak, sambungan berlaku selama halaman terbuka */
+  });
+  fin(true);
+ }catch(err){
+  /* Kesalahan jaringan bukan salah isian, jadi kolomnya tidak ditandai keliru. */
+  var st=err&&err.status;
+  if(ghDlgDone===fin)fail(ghWhy(err,repo),st===401||st===403?elTok:elRepo,st===401||st===403||st===404||st==='public'||st==='pages');
+ }finally{
+  ghChecking=false;
+  ok.disabled=false;ok.textContent='Sambungkan';
+ }
+}
+async function ghDisconnect(){
+ if(!gh)return;
+ if(!await ask('Putuskan sambungan GitHub?','Token dihapus dari perangkat ini. Form yang tersimpan di perangkat ini dan file di GitHub tidak ikut dihapus.','Putuskan','Batal'))return;
+ await ghLocked(async function(){
+  gh=null;ghQueue=[];ghMsg='';ghMsgBad=false;ghAuthBad=false;ghLast=0;ghErr='';ghFlash='';ghSaved=null;
+  LS.del('gh');LS.del('ghq');
+ });
+ renderAll();
+ $('ghConnect').focus();
+}
+function loadGh(){
+ var c=LS.get('gh'),q=LS.get('ghq');
+ if(c&&typeof c==='object'&&typeof c.repo==='string'&&c.repo&&typeof c.token==='string'&&c.token)
+  gh={repo:c.repo,token:c.token,branch:typeof c.branch==='string'&&c.branch?c.branch:'main'};
+ ghQueue=Array.isArray(q)?q.filter(function(x){return x&&typeof x.repo==='string'&&typeof x.file==='string'&&typeof x.sha==='string';}):[];
+}
+
+/* ================= Mulai ================= */
+var formEl=$('form');
+formEl.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')grow(e.target);save();});
+formEl.addEventListener('change',function(e){var t=e.target,g=t.dataset&&t.dataset.g;
+ if(g&&t.checked){(t.closest('td')||document).querySelectorAll('input[data-g="'+g+'"]').forEach(function(o){if(o!==t)o.checked=false;});}
+ save();});
+/* Menu Lainnya menutup saat diklik di luar atau ditekan Escape. */
+document.addEventListener('click',function(e){var m=$('more');if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',function(e){var m=$('more');if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+window.addEventListener('online',function(){if(gh)ghSync(false,true);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&gh&&!ghJobs&&Date.now()-ghLast>300000)ghSync(false,true);});
+buildChecks();
+buildKO();
+Object.keys(TABLES).forEach(buildTable);
+(function start(){
+ var ix=LS.get('idx');
+ index=Array.isArray(ix)?ix.filter(function(m){return m&&validId(m.id);}):[];
+ migrate();
+ loadGh();
+ if(!openDoc(LS.get('cur')))newForm();
+ setStatus('Isian tersimpan otomatis di perangkat ini.');
+ renderState();
+ if(gh)ghSync(false,true);
+})();
+window.addEventListener('resize',growAll);
+</script>
+</body>
+</html>
