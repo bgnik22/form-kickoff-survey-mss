@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f5c73">
-<title>Form Kick Off Meeting &amp; Survey Project</title>
+<title>Form Survey Project</title>
 <style>
 :root{--ink:#1f2a37;--mute:#5b6773;--line:#b9c4cd;--accent:#0f5c73;--soft:#e8f0f3;--bg:#eef1f4;--paper:#fff}
 *{box-sizing:border-box}
@@ -108,6 +108,30 @@ body.blankprint .sat{display:none}
 .atts .note,.atts .err{margin:6px 0 0}
 .cam{display:none}
 body.blankprint .atts{display:none}
+h3+.atts,h4+.atts{margin-top:0}
+.atts+.grid,.checks+.grid{margin-top:12px}
+/* ---- Pemilih form di atas kertas ---- */
+.sw{display:flex;flex-wrap:wrap;gap:8px;max-width:900px;margin:14px auto 0}
+.sw a{padding:7px 14px;border:1px solid var(--accent);border-radius:4px;background:#fff;color:var(--accent);font-size:14px;text-decoration:none}
+.sw a[aria-current]{background:var(--accent);color:#fff;font-weight:600}
+.sw a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw+.page{margin-top:10px}
+@media(hover:hover){.sw a:not([aria-current]):hover{background:var(--soft)}}
+/* ---- Saran kalimat di bawah kolom Notes ---- */
+h4{font-size:14px;margin:16px 0 6px;break-after:avoid}
+.checks.one{grid-template-columns:1fr}
+.sug{margin-top:2px}
+.sug summary{width:fit-content;padding:4px 0;color:var(--accent);font-size:13px;cursor:pointer}
+.sug ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}
+.sug button{display:block;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.4;text-align:left;cursor:pointer}
+.sug summary:focus-visible,.sug button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sug .note{min-height:19px;margin:4px 0 0}
+@media(hover:hover){.sug button:hover{background:var(--soft)}}
+/* Pilihan sebuah select dicetak sebagai kotak centang di formulir kosong, karena daftar pilihannya tidak terlihat di kertas. */
+.cb{display:inline-block;width:13px;height:13px;margin-right:6px;border:1px solid #555;vertical-align:-2px}
+.optp{padding:6px 0;font-size:14px}
+.optp .cb~.cb{margin-left:18px}
+body.blankprint #form select,body.blankprint #form select+.pm{display:none}
 @media(max-width:640px){.page{padding:18px 14px}.grid,.checks,.sign{grid-template-columns:1fr}table{font-size:13px}.tw{overflow-x:auto}}
 
 .optrow{display:flex;flex-wrap:wrap;gap:4px 18px;padding:2px 0}
@@ -120,6 +144,9 @@ td .optrow{flex-direction:column;gap:2px;padding:4px 5px}
  .bar,.add,.x,.noprint{display:none!important}
  .page{box-shadow:none;margin:0;padding:0;max-width:none}
  h2{break-after:avoid}
+ /* Judul, label, dan judul blok lampiran tidak ditinggal sendirian di dasar halaman; kotak isian pendek tidak terbelah. */
+ label,.atl{break-after:avoid}
+ .pm{break-inside:avoid}
  table,.sign,.checks{break-inside:auto}
  tr,.person,.att{break-inside:avoid}
  .sbox{background:none!important;color:transparent!important}
@@ -199,13 +226,27 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
  .lk{padding:4px 8px}
  .db summary{padding:12px 0}
  .dh,.db,.df{padding-left:14px;padding-right:14px}
+ .sw{margin:10px 10px 0}
+ .sw a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;text-align:center}
+ .sug summary{padding:12px 0}
+ .sug button{min-height:44px}
 }
-/* Layar sentuh selebar apa pun (tablet, HP mendatar): tombol dan isian di jendela dan di bagian J setinggi 44px. */
-@media(pointer:coarse){
+/* Layar sentuh selebar apa pun (tablet, HP mendatar): tombol dan isian di jendela dan di bagian tanda tangan setinggi 44px.
+   Hanya untuk layar, supaya hasil cetak dari HP tetap serapat hasil cetak dari laptop. */
+@media screen and (pointer:coarse){
  .btn,.add,.lk,.ph,.person input,.att input,.db input,.bar>button,.bar summary,.bar .menu button{min-height:44px}
  .bar summary{display:flex;align-items:center;justify-content:center}
  /* Tombol kamera hanya tampil di layar sentuh: di sana tombol ini langsung membuka kamera. */
  .cam{display:inline-block}
+ .sw a{display:flex;align-items:center;min-height:44px}
+ .sug summary{padding:12px 0}
+ .sug button{min-height:44px}
+ /* Halaman form baru (body.ko): isian, kotak centang, dan tombol hapus baris juga setinggi 44px. Form Survey belum diubah. */
+ .ko .grid input[type=text],.ko .grid input[type=date],.ko .grid input[type=time],.ko .grid select,.ko td textarea{min-height:44px}
+ .ko .checks label{min-height:44px;align-items:center}
+ .ko .checks input{margin-top:0}
+ .ko td.x{width:48px}
+ .ko .x button{min-width:44px;min-height:44px}
 }
 /* Kotak tanda tangan. touch-action:none supaya layar tidak ikut bergeser saat jari menggores. */
 #dlgSign{width:min(760px,calc(100vw - 16px))}
@@ -223,7 +264,7 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
 @media print{
  dialog{display:none!important}
  textarea.hm{display:block!important;visibility:hidden!important;height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;overflow:hidden!important}
- input.hm{display:none!important}
+ input.hm,select.hm{display:none!important}
  .pm{display:block;width:0;min-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #888;border-radius:3px;padding:6px 8px}
  td .pm{border:0;padding:4px 5px}
 }
@@ -231,7 +272,7 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
 </head>
 <body>
 <div class="bar">
- <div class="tt"><b>Form Kick Off &amp; Survey Project</b><span id="docName"></span></div>
+ <div class="tt"><b>Form Survey Project</b><span id="docName"></span></div>
  <button type="button" onclick="openList()" aria-label="Daftar Form">Daftar<span class="w"> Form</span></button>
  <button type="button" id="btnGh" onclick="saveGh()" aria-label="Simpan ke GitHub">Simpan<span class="w"> ke GitHub</span></button>
  <button type="button" class="main" onclick="doPrint(false)" aria-label="Cetak / Simpan PDF"><span class="w">Cetak / Simpan </span>PDF</button>
@@ -249,11 +290,16 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
  <div class="st"><span id="status" role="status"></span><span id="ghState" role="status"></span></div>
 </div>
 
+<nav class="sw noprint" aria-label="Pilih form">
+ <a href="index.html" aria-current="page">Form Survey Project</a>
+ <a href="kickoff.html">Form Kick-off Meeting</a>
+</nav>
+
 <main class="page" id="form">
 <header class="head">
  <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWIAAADyCAMAAABAkz+/AAAAY1BMVEUAAAAzWagzWagzWagzWagzWagzWagzWagzWagzWagzWagzWagzWagzWagzWajkHijkHijkHijkHijkHijkHijkHijkHigzWagzWajkHijkHijkHijkHijkHijkHijkHijkHigRPsvKAAAAIXRSTlMAQICvv9//UBBgn++PcDBQj7/P/6+AQM8g3++fYBAwcCBJYVu7AAAOeklEQVR42u1d2WKlKBAVBXeZSdKJdro70///lZMbNzYV0CLkps5bchXxAHVYqsokQSAQCAQCgUDcI0iaUZafAqM0LUrvGpRVTWlj85S24+7F//Pvw+PTMR4ffjy/APBbZPll6Cs/ltPGqTnbwan0l59PDnj9dTHLBcsvRZN6VKJ2fkztQPLvJ1c8XEjyQPPLwZwHMvF5jHVT/nl9csePP1fZ4CaHQAfeiW+gJVQn/jAXb5cwXOVAqN3q4TmUervh8vzkh98xM+zKsa+1akpIii/gmOSAcBI97ylNb8Pxf74Un7YVQwNJcU4cqtJ5PyWzKP3Nl+Knnyc1j4IybDmIp9b2f0xhUfyjN8c/YjXEI1rwKYVtS/72pvjpzPy4bKApdjEVJ4xWC9qNf56guAVnOO9dFtD+j+GQ1vjErILnAeCyAmGgLfnvJ3RjGoJiF8UjoC3ptYYe8V+sWue+AMkiVbzXP7FqXUjFs2nJB2+On2PVOnfF60Bb8i1sN+Z5MLgoXg/akt47FU+/YtW66BTvpzfHf2PVOnfFg13j/ROuGwfTOmfFK2NVvJdYtS42xfvrTfFDtFp3P4r3EqvWuSsej1TxnJbRXR4cdRArZtOSLyF2gwJrXWyK9yPA+Uf9CQw7KV4Fq3iv4Mtokn8KuiBaAap41svo/nMojkfxkp/A648u/yTcg+L9hda6dCir5lsr3gOw1lUnx7CL4hWgLel/APICqnX09CFmPIrn7Rz0CKl1zeTMW7IgijfAtuQj2PrjhNalF4xhF8VL41S8RzgVYZfscLgoHgNtSe8j/zcwrSOXjOGIFM/XVPwLpXXZRW478Sje2yvEhtt5rbsnxfM9ZILWujtSPF/XFXCtuyPFS36/XkxxfSEtd6F47/b48dKtoKu0LqjiZdAt+ezakV//wmvdaUfVxiHm84STm2VL/nl22tr89SeE1kEMCgjFs27Jt+cfNu4Vrw+/fv8NpHVnx7BTIBML0pJXoL6ckOHyRrtaQkhQhiGGdXqx6blc8VhQiimESYte8dKv0Ym7sEPjkxTvMy1xDzOG70/xGhgqSlS88+vQGv4Q5T4Uz9+aHRmzHhXv5HwiAxzD96V43p2g+oQlzcWjJZDigdkJVLzTFMO6yLnYyTpyxQPdc6VB7GQZueL5Vo7aFM7DKF4Xt+LBnhy0qHgnagc9hu9H8bxXR3aZ/ApUPH87Znn+hYrnr0iWx7gDKp7/dqClFUtR8bzbn1qOYfbtFc/fjBUJKh7wSGaWnpQZKh4DrtqJLd17UTx/Mzag4kEvPyj0OLkbxRugFY+g4qHigSteCa14JSpeAa14HSoehVa8HhUvR8X78opXo+I1qHjQHFfQileh4oErHv32isehFY+j4tXQitei4qHigSteh4oHbip6VLx4N+fjUryYoxMyaMUL49Mec3TCAK54YaK4Yo5OSKEVrwhjJyOOx/PvZah48Jvzloo3oOJRVLx4typQ8eC3UVDxwLcqUPHgtyriUjwaseKxO1G8PF7FI6h44IpH70PxyogVz3+IxaV4RcSKl0IrHv/2iuc/cYvrHC9mxavAFa/59orXQ1ctzDleoJYMPHHLorKTVcSKV0NXDRXPfzfQtmphFI9HrHjpnSheG6/i+a+NmqiiE4C/j/dJEzfbTgb75eywLRl6q8KyajCJfT+pJQOfMdkq3onoBIevBQVqycATN/gIdBc7mQVpycBbFQ345rxl/qeQLRl44mZbNf8tXRrkPXLwrQp/BkpwOxnmOBq8G4OfMZ2wky4vf2JzvozWVDBwe+/08nW8kwr/yTEH72CVi3L3IWy+56yih279CtoWjZN879GSRMuxPQFtkP7lzXESgGMK3cc8+7HjuQRn0VLsqXmFwwNIE0KIygxSt8/uVrh3ZLcdlNLDWHgsbgsGK6rnJsiOJPeu7z/Ujj2ZcR+j1zFITT170tRl1iRkPk1fVrX9+1PvzsVbe/1mbcAPik00kyI9Qke4/wNKQlKLJ5zdKiekO35MRcoEgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKB+GaoBJfa2aN2MLjbmu6dnIELU4FkKaeSLzf8IFUiXe5frxcxdBl9R10t7r+Gmk4Fyq7O0+/DWnPhYR8oq/pWdtYNNkQYX98AOcIg+3gYsQzcmeJsGvF/czhoupRD5csNP5gCKFPxeoHgNQ60SSeSDTWlhqAmIgRPp6ZwgzJd4wDq4ZgIZhlwQw3BDY4USyEnVQ5JsRw9N0WUbFMsBeLXBxTLEYYNPyKC2wbKUsO7uVIshif1kBSrmSX6I4pbYXjlBxT3ehapXSJa24B3akjB4Eqx0I48h6S4NoZs7VAs2LDugOLKkCpgl4iluRsrijtCSErnli/JB8YXqsc/dimudRKcKObjMyYKPjCYKB7fqh/ezaYQpCveNtWU6mFzTKe4nm+52ZMx8LF5/7VqZjL3iCiswzipkD8jk813ehR5lmphhmvuAyeKE1G3ks3nc+GN6vViwzCjWqA0yXWKpVdrVstSKUlFjETU1qHCIsVcrqw9xUtnqXJIionw6mSdQu1RvAhefUSxYJWHdXa3ScRo2hmzSI0hUpx4U9wrYgfai7P922SKW0XsDnqxMce1iYixM7WtRRSvSDHxpngSPJKDUjwrDC3sKW60qm5QPAWhs6q0oni8nHOLiG/dFveOFDer4H2MRgZH8TLam5art9EJwls1aw9ja81Witl0SyXbuLo4pniYZYsdJ8IaK1PfbA9TIqstKa4XwRtHYwtHsbg6YF2ZmFZ34lstT/mQ/55uTNpSVb8aOfjZQEQ3W6H2OBqdbichsKQ4zebsEN3YWnAUyyuwJj2geMxzwefxWe1TLM+663KX4n42j/x4EU23c3XYUlzND/kYBgUkxe//ZFoisW2K6+micViXBxQnRW/O96BXRCCWHS6iFYqbInGmeFQhMhLHEliK34kQUlek+xTzaVimI9VHFN9SKTBD7iG9Iu06W2nVlfo+xSwtEw+Kp85Sj89SmewvpviDZdGqbc4oyNjFqml4aRQbX423TX649BC6Lj9cRK8L6HEd6UPx+JRheux62yC/fHsZxe9F9ysNOxR/qENfTCRYUfxu8Osj3S/ESczhIppuJ6C0pliYEvXSbXJv6JesSZ4UT1sGpbCWSPcpnuZW01DepZgIvazfsnBb21G7222XUNyJaadSdX+QSltd/PQCuhAu7vYpFnJy8gOKxcUglVeR6tXGLJTlFRTfEl1RbrpgEB8k3Dax2hdlMm1XjSrs24sFHeJWhmJdUPTJAcX9atxLtm8oKrdUWPYUj/vh4vcO1guosOck3GZo7mqlmCknZ8e2eHoM7YpJkxphA0c8XFveaqlBZ6CYimd36az4ZJ4X8q2KZG7JD+0pTrUMdKm2n10ot3XmihDznOmQYmLM8bW5JU8Es1kaKJaK0brD5qRtUA6t+EE2aWeKU9MFpdCp0s0V0zKf96VYpebgYImsj8qSI4rV9hOGq1KRTt36YfvZD+0prjSbI1xQr2Ih3yblEczK5BzF8rDIymOKp/cvjimW80r2fJOIXmW03V9EO8hdrU5OUrULcMNtvJY9CM5RLKQl7IsksaA4XVcGBxQn5bI6Z+k2EYNmF/j+STRfp5ra9F5djxDFcUS8YD3X0m5LbpnnOvEZJRExyFPT7efPl90cUYpBmdFKZ3fCW308iyvvOhBzDRJ+S/ZX8T0iBv0wk2zUFIFAIBAIBAKBQCAQCAQCgUAgEIirMXyEa3bc6gd1S3vcoF8uUXbitRKE39WS1r8HZY9exxjJUHyRT9CsH7lisjdB1Zu85VS/B7Lje2MoWvM2Sg0lp/K3ktS2F76alZEvwHC98Y0wLodjdh4Um4rWKF6P0TYozhUXG+VXOnwphgWOqy23L3uKjUXrFNNjisWTc+1bnw2P3EpsfCKu2nSts6bYXLRO8XLgvkfxwrHha6qRczx7is5BltOBOl8tYa+wb02xuWgDxbNbyS7Fs3/q6i5FmxOfgAwItnbQVPAnYKKzA89Eq2lNsbloA8XzzSrFY6BixUQel1QDt7qUczBuHTPFQv/ko08zX19kqbn4tzXF5qJNFE+mwkix4pPNZNMwm40heopVv8Re9ftqV+89R4rVoo0UN8MOxUscXrI4uK9O7UNzGKzx2ZgTmEjdYMhVP67JsbByodhYtJliMabfQPFan1prtjTkx4i9sDjy9UJoa6VXe3UstKbYWLROcW/wl1f94XopZkLytx6OvNw/HeIcKCskGqje+agLxcaidYr5Yiq2KU5nKch1N8l823MyQo7nZa4pXMWdYmPROsXTf7Jjiul+1ELEHLfa+uIiik1FGyiezEBxvxTfvhIudLf2MkNhLNpEMZnmvfdqKCbRWKkYduSudqVYK9pE8TQlzLYppody9yW8g0mfK1FidpM2i3w5QtFGikumuMkrhZTLbPgrTtpEe8GW0BWmvkm69hXNHMrdiJriD4SiTRRLO0YGiteFj5paaW77mFfQ4gYPXYjtHBbQ4l6ElGPJXLSRYjFsR6dYrE3z9RbQTBhn/TqlnUYuHY95ajGFkEbxRE97m/1XQniZuWgzxYKpUCkmUnrHTsq4OW8RZV9gMzMjCcmE9f+SKa6hlMnppqTUdTwR4nt7Km17mos2UyyYCsHA3raOGmUju1+fRg1BdjFOJdRtWWY6vNG3HMX/tVoZ5XbRGxSvhWw8vZaNr4TIZ2zdRnU13mi5RbF6EDFbSmPRWxQvpsJM8apnnKmHHlXsE4l0o7pFsxfBKPVsmWPG94reongxFSaKJRZLOU6850n0WE/i5dNcPefyFsXvHZZpqZ83it6keB43OsV9V27WmFXJl8DQtbfk452mGiS9pSWXPUKkvOGVfGmm5Q3Xihbynyupx8v1byGTeWeMjR2qsVieIBAIBAKBQMSI/wFez5gJnLcn1wAAAABJRU5ErkJggg==" alt="Logo PT Multi Semesta Solusindo">
  <div class="ttl">
-  <h1>Form Kick Off Meeting &amp; Survey Project</h1>
+  <h1>Form Survey Project</h1>
   <p class="sub">PT Multi Semesta Solusindo<br>Machine Vision Solution and Industrial Automation</p>
  </div>
 </header>
@@ -487,7 +533,7 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
  <form id="ghForm" novalidate onsubmit="ghSubmit(event)">
   <div class="dh"><h2 class="dt" id="ghTtl">Sambungkan GitHub</h2></div>
   <div class="db">
-   <p>Tiap form disimpan sebagai satu file .json di folder kickoffSurvey-data pada repository GitHub privat milik Anda, supaya daftar form sama di HP dan laptop.</p>
+   <p>Tiap form disimpan sebagai satu file .json di folder <span id="ghDir"></span> pada repository GitHub privat milik Anda, supaya daftar form sama di HP dan laptop.</p>
    <details>
     <summary>Cara menyiapkan repository dan token</summary>
     <ol>
@@ -514,7 +560,20 @@ dialog form{display:flex;flex-direction:column;flex:1;min-height:0}
 </dialog>
 
 <script>
-var KEY='form_kickoff_survey_v1';
+/* ===== Definisi form ini =====
+   Skrip ini berbeda di tiap halaman form. Skrip kedua di bawahnya (mesin form) sama persis di index.html dan
+   kickoff.html: perubahan di sana harus dibuat di kedua file. */
+var CFG={
+ name:'Form Survey Project',   /* nama form di pesan dan di judul cetak formulir kosong */
+ pdf:'Survey Project',         /* awalan judul saat dicetak, yang menjadi nama file PDF */
+ app:'form-kickoff-survey',    /* penanda jenis file data. Tetap nama lama supaya file yang sudah tersimpan masih dikenali */
+ dl:'survey-project-',         /* awalan nama file Ekspor data */
+ lsp:'ks:',                    /* awalan penyimpanan browser milik form ini */
+ db:'mss-kickoff-survey',      /* nama IndexedDB untuk isi lampiran */
+ dir:'kickoffSurvey-data',     /* folder di repository data */
+ code:['kode'],                /* isian yang menjadi kode form di Daftar Form, nama file, dan judul PDF */
+ old:'form_kickoff_survey_v1'  /* kunci penyimpanan versi pertama form ini. Isinya dipindahkan sekali, dan bentuk data lamanya masih diterima */
+};
 var TABLES={
  peserta:{min:6,cols:[['Nama',0],['Jabatan / Instansi',0],['Kontak (HP / Email)',0],['TTD / Paraf','sign']]},
  milestone:{min:5,cols:[['Tahapan / milestone',0],['Mulai','date'],['Selesai','date'],['Penanggung jawab',0],['Catatan',0]]},
@@ -526,8 +585,34 @@ var CHECKS={
  c_hw:['Conveyor','Auto Feeder','PLC / Controller','Robot / Gripper','Sensor Tambahan','Tower Lamp / Alarm','Lainnya'],
  c_dok:['Denah / Gambar Existing','Kontrak / Purchase Order','Kebutuhan Client (User Requirement Specification / URS)','Foto Kondisi Existing Area']
 };
-var DATE_OPTS={};
-function esc(s){return String(s).replace(/"/g,'&quot;')}
+/* Blok lampiran di form: kunci data -> nama bagian. Tiap kunci punya wadah <div class="atts" data-att="kunci">. */
+var ATT={insp:'A. Inspection System',elec:'B. Electrical System',rej:'C. Rejection System',area:'E. Survey Area Project'};
+/* Saran kalimat untuk textarea ber-data-sug: kunci -> daftar kalimat. Form ini belum memakainya. */
+var SUG={};
+var KO=[
+[0,'Perkenalan Tim &amp; Peran Masing-Masing',['Struktur tim &amp; PIC dari MSS dan Client','Peran &amp; tanggung jawab tiap pihak','Kontak utama &amp; jalur eskalasi']],
+[1,'Tujuan &amp; Ruang Lingkup Project',['Tujuan &amp; target hasil project','Jenis inspeksi / pembacaan ID yang dibutuhkan','Jumlah line / station','Batas scope (termasuk / tidak termasuk)']],
+[2,'Deliverables &amp; Kriteria Penerimaan',['Daftar hardware, software &amp; dokumen yang diserahkan','Kriteria akurasi / target deteksi','Metode uji FAT / SAT','Training &amp; manual operasi']],
+[3,'Jadwal &amp; Milestone Utama',['Tahapan project (desain, pengadaan, instalasi, commissioning)','Target tanggal mulai &amp; selesai','Jam kerja &amp; jadwal downtime di lokasi','Lead time hardware']],
+[5,'Prosedur Komunikasi &amp; Pelaporan',['Media komunikasi (WhatsApp / email / meeting)','Frekuensi laporan progress','Jadwal meeting rutin','Alur eskalasi masalah']],
+[6,'Manajemen Perubahan (Change Request)',['Prosedur pengajuan perubahan','Pihak yang berwenang menyetujui','Dampak perubahan ke jadwal &amp; scope']],
+[7,'Risiko &amp; Asumsi Project',['Variasi produk (warna, permukaan, ukuran)','Kecukupan sampel OK / NG','Cahaya sekitar, getaran &amp; debu','Kecepatan line &amp; ruang pemasangan','Integrasi dengan PLC / sistem client','Lead time hardware &amp; perubahan spesifikasi','Akses area &amp; jadwal downtime','Asumsi: utilitas tersedia, produk stabil, tidak ada perubahan layout']],
+[8,'Kebutuhan Akses, Izin &amp; Data Dari Client',['Izin masuk area produksi (K3 / induksi)','Sampel produk OK / NG','Gambar mekanik / layout line','Spesifikasi sinyal PLC / I/O','Akses listrik, udara &amp; jaringan']],
+[9,'Jadwal Survey Lapangan',['Tanggal &amp; waktu survey','Peserta survey dari kedua pihak','Area yang akan disurvey','Data &amp; sampel yang perlu disiapkan']]
+];
+/* Tabel C. Pembahasan Kick Off Meeting dibangun dari daftar KO. Dipanggil mesin form sekali saat halaman dibuka. */
+function buildExtra(){
+ document.getElementById('t_ko').innerHTML='<thead><tr><th>Dibahas</th><th>Topik Pembahasan</th><th>Poin Yang Dibahas &amp; Catatan</th></tr></thead><tbody>'+KO.map(function(k){
+  var h=k[2].map(function(t,j){return '<label><input type="checkbox" data-k="c_ko_'+k[0]+'_'+j+'"><span>'+t+'</span></label>';}).join('');
+  return '<tr><td><input type="checkbox" data-k="c_ko_'+k[0]+'"></td><td>'+k[1]+'</td><td><div class="hint">'+h+'</div><div class="nl">Catatan Lain:</div><textarea data-k="n_ko_'+k[0]+'" rows="1"></textarea></td></tr>';
+ }).join('')+'</tbody>';
+}
+</script>
+
+<script>
+/* ===== Mesin form =====
+   Dari sini sampai akhir skrip, isinya sama persis di index.html dan kickoff.html. Yang membedakan tiap form hanya
+   isi <main> dan skrip definisi di atas (CFG, TABLES, CHECKS, ATT, SUG, dan buildExtra bila ada). */
 function cellHTML(c){
  var t=c[1];
  if(Array.isArray(t)) return '<div class="optrow">'+t.map(function(o){return '<label><input type="checkbox" data-g="c" value="'+o+'"><span>'+o+'</span></label>'}).join('')+'</div>';
@@ -543,6 +628,11 @@ function addRow(id,vals){
  var T=TABLES[id],tr=document.createElement('tr');
  tr.innerHTML=T.cols.map(function(c){return '<td>'+cellHTML(c)+'</td>'}).join('')+'<td class="x"><button title="Hapus baris" onclick="delRow(this)">&times;</button></td>';
  document.querySelector('#t_'+id+' tbody').appendChild(tr);
+ /* Isian di sel tabel tidak punya label sendiri, jadi diberi nama dari judul kolomnya. */
+ tr.querySelectorAll('td:not(.x)').forEach(function(td,i){
+  var name=T.cols[i][0],g=td.querySelector('.optrow'),e=td.querySelector('input,textarea');
+  if(g){g.setAttribute('role','group');g.setAttribute('aria-label',name);}else if(e)e.setAttribute('aria-label',name);
+ });
  if(vals)tr.querySelectorAll('td:not(.x)').forEach(function(td,i){if(vals[i]!=null)cellSet(td,vals[i]);});
  tr.querySelectorAll('textarea').forEach(grow);
 }
@@ -552,28 +642,55 @@ function delRow(b){b.closest('tr').remove();save();}
 function grow(el){el.style.height='auto';el.style.height=Math.max(el.scrollHeight,el.tagName==='TEXTAREA'?30:0)+'px';}
 function growAll(){document.querySelectorAll('textarea').forEach(function(el){if(el.offsetParent)grow(el)})}
 
-var KO=[
-[0,'Perkenalan Tim &amp; Peran Masing-Masing',['Struktur tim &amp; PIC dari MSS dan Client','Peran &amp; tanggung jawab tiap pihak','Kontak utama &amp; jalur eskalasi']],
-[1,'Tujuan &amp; Ruang Lingkup Project',['Tujuan &amp; target hasil project','Jenis inspeksi / pembacaan ID yang dibutuhkan','Jumlah line / station','Batas scope (termasuk / tidak termasuk)']],
-[2,'Deliverables &amp; Kriteria Penerimaan',['Daftar hardware, software &amp; dokumen yang diserahkan','Kriteria akurasi / target deteksi','Metode uji FAT / SAT','Training &amp; manual operasi']],
-[3,'Jadwal &amp; Milestone Utama',['Tahapan project (desain, pengadaan, instalasi, commissioning)','Target tanggal mulai &amp; selesai','Jam kerja &amp; jadwal downtime di lokasi','Lead time hardware']],
-[5,'Prosedur Komunikasi &amp; Pelaporan',['Media komunikasi (WhatsApp / email / meeting)','Frekuensi laporan progress','Jadwal meeting rutin','Alur eskalasi masalah']],
-[6,'Manajemen Perubahan (Change Request)',['Prosedur pengajuan perubahan','Pihak yang berwenang menyetujui','Dampak perubahan ke jadwal &amp; scope']],
-[7,'Risiko &amp; Asumsi Project',['Variasi produk (warna, permukaan, ukuran)','Kecukupan sampel OK / NG','Cahaya sekitar, getaran &amp; debu','Kecepatan line &amp; ruang pemasangan','Integrasi dengan PLC / sistem client','Lead time hardware &amp; perubahan spesifikasi','Akses area &amp; jadwal downtime','Asumsi: utilitas tersedia, produk stabil, tidak ada perubahan layout']],
-[8,'Kebutuhan Akses, Izin &amp; Data Dari Client',['Izin masuk area produksi (K3 / induksi)','Sampel produk OK / NG','Gambar mekanik / layout line','Spesifikasi sinyal PLC / I/O','Akses listrik, udara &amp; jaringan']],
-[9,'Jadwal Survey Lapangan',['Tanggal &amp; waktu survey','Peserta survey dari kedua pihak','Area yang akan disurvey','Data &amp; sampel yang perlu disiapkan']]
-];
-function buildKO(){
- document.getElementById('t_ko').innerHTML='<thead><tr><th>Dibahas</th><th>Topik Pembahasan</th><th>Poin Yang Dibahas &amp; Catatan</th></tr></thead><tbody>'+KO.map(function(k){
-  var h=k[2].map(function(t,j){return '<label><input type="checkbox" data-k="c_ko_'+k[0]+'_'+j+'"><span>'+t+'</span></label>';}).join('');
-  return '<tr><td><input type="checkbox" data-k="c_ko_'+k[0]+'"></td><td>'+k[1]+'</td><td><div class="hint">'+h+'</div><div class="nl">Catatan Lain:</div><textarea data-k="n_ko_'+k[0]+'" rows="1"></textarea></td></tr>';
- }).join('')+'</tbody>';
-}
 function buildChecks(){
  Object.keys(CHECKS).forEach(function(id){
   document.getElementById(id).innerHTML=CHECKS[id].map(function(t,i){
    return '<label><input type="checkbox" data-k="'+id+'_'+i+'"><span>'+t+'</span></label>';
   }).join('');
+ });
+}
+/* Saran kalimat: tiap textarea ber-data-sug mendapat daftar kalimat siap pakai dari SUG. Kalimat yang dipilih
+   ditambahkan sebagai baris baru di textarea itu; bagian bertitik-titik dilengkapi sendiri oleh pemakai. */
+function buildSug(){
+ document.querySelectorAll('textarea[data-sug]').forEach(function(t){
+  var list=SUG[t.dataset.sug];
+  if(!Array.isArray(list)||!list.length)return;
+  var box=el('details','sug noprint'),sm=el('summary',null,'Saran kalimat'),ul=el('ul'),st=el('p','note');
+  if(t.getAttribute('aria-label'))sm.setAttribute('aria-label','Saran kalimat untuk '+t.getAttribute('aria-label'));
+  st.setAttribute('role','status');
+  list.forEach(function(s){
+   var li=el('li'),b=el('button',null,s);
+   b.type='button';
+   b.onclick=function(){
+    if(stash)return;
+    var v=t.value.replace(/\s+$/,'');
+    if(v.split('\n').some(function(l){return l.trim()===s;})){st.textContent='Kalimat itu sudah ada di Notes.';return;}
+    t.value=v?v+'\n'+s:s;
+    grow(t);save();
+    st.textContent='Ditambahkan ke Notes.'+(s.indexOf('...')<0?'':' Lengkapi bagian yang bertitik-titik.');
+   };
+   li.appendChild(b);ul.appendChild(li);
+  });
+  box.appendChild(sm);box.appendChild(ul);box.appendChild(st);
+  t.after(box);
+ });
+}
+/* Label yang belum terhubung ke isiannya dihubungkan di sini, supaya pembaca layar menyebut nama isian dan ketukan
+   pada label memindahkan fokus. Label di atas sekelompok pilihan menjadi nama kelompok itu. */
+function linkLabels(){
+ var n=0;
+ document.querySelectorAll('#form label').forEach(function(lb){
+  if(lb.htmlFor||lb.querySelector('input,select,textarea'))return;
+  var c=lb.nextElementSibling,id='lb'+(++n);
+  if(!c)return;
+  var ctl=/^(INPUT|TEXTAREA|SELECT)$/.test(c.tagName)?[c]:c.querySelectorAll('input,select,textarea');
+  if(ctl.length===1&&ctl[0].type!=='checkbox'){
+   if(!ctl[0].id)ctl[0].id=id;
+   lb.htmlFor=ctl[0].id;
+  }else if(ctl.length){
+   lb.id=id;
+   c.setAttribute('role','group');c.setAttribute('aria-labelledby',id);
+  }
  });
 }
 function collect(){
@@ -605,7 +722,7 @@ function fill(d){
  Object.keys(TABLES).forEach(function(id){
   document.querySelector('#t_'+id+' tbody').innerHTML='';
   var rows=(d.t&&d.t[id])||[];
-  if(id==='peserta')rows=rows.map(function(r){if(r.length===5){r=r.slice();r.splice(2,1);}r=r.slice();if(r[3]==='Ya'||r[3]==='Tidak')r[3]='';return r;});
+  if(CFG.old&&id==='peserta')rows=rows.map(function(r){if(r.length===5){r=r.slice();r.splice(2,1);}r=r.slice();if(r[3]==='Ya'||r[3]==='Tidak')r[3]='';return r;});
   var n=Math.max(rows.length,TABLES[id].min);
   for(var i=0;i<n;i++)addRow(id,rows[i]);
  });
@@ -618,8 +735,8 @@ function fill(d){
 }
 /* ================= Penyimpanan di perangkat =================
    Tiap form disimpan terpisah di browser ini: 'd:<id>' isi form, 'idx' ringkasan untuk Daftar Form,
-   'cur' form yang terakhir dibuka. Awalan 'ks:' memisahkannya dari halaman lain di alamat yang sama. */
-var LSP='ks:';
+   'cur' form yang terakhir dibuka. Awalan dari CFG.lsp memisahkannya dari form lain di alamat yang sama. */
+var LSP=CFG.lsp;
 var LS={
  get:function(k){try{var s=localStorage.getItem(LSP+k);return s?JSON.parse(s):null;}catch(e){return null;}},
  set:function(k,v){localStorage.setItem(LSP+k,JSON.stringify(v));},
@@ -659,7 +776,7 @@ function normPerson(p){
 function normPeople(s,f){
  var out={},has=!!s&&typeof s==='object'&&!Array.isArray(s);
  Object.keys(PEOPLE).forEach(function(k){out[k]=has&&Array.isArray(s[k])?s[k].slice(0,20).map(normPerson):[];});
- if(!has){
+ if(!has&&CFG.old){
   [['ttd1','engineers'],['ttd2','engineers'],['ttd3','customers']].forEach(function(x){
    var v=typeof f[x[0]]==='string'?f[x[0]].trim():'';
    if(v)out[x[1]].push(normPerson({name:v}));
@@ -672,12 +789,13 @@ function normPeople(s,f){
 /* ---------- Foto & file lampiran ----------
    Tiap lampiran: id, name, type, size, cap (keterangan). Isi filenya tidak ikut di catatan form: disimpan terpisah di
    IndexedDB dengan kunci '<id form>/<id lampiran>', karena penyimpanan catatan form terlalu kecil untuk foto.
-   Di file data (.json), isi lampiran disertakan sebagai teks base64 di bagian data. */
-var ATT={insp:'A. Inspection System',elec:'B. Electrical System',rej:'C. Rejection System',area:'E. Survey Area Project'};
+   Di file data (.json), isi lampiran disertakan sebagai teks base64 di bagian data.
+   Daftar blok lampiran (ATT) ada di skrip definisi form. */
 var ATT_MAX_FILE=4*1024*1024,ATT_MAX_TOTAL=12*1024*1024,ATT_MAX_N=60,ATT_KEEP=1536*1024,ATT_B64_MAX=5700000;
 var ATT_HINT='Foto diperkecil otomatis. File lain paling besar 4 MB per file, seluruh lampiran satu form 12 MB.';
 var B64_RE=/^[A-Za-z0-9+\/]+={0,2}$/;
-var atts={insp:[],elec:[],rej:[],area:[]};
+var atts={};
+Object.keys(ATT).forEach(function(k){atts[k]=[];});
 var attAdding=0; /* lampiran yang sedang diproses, supaya sinkron tidak mengganti form di tengah jalan */
 function attName(v){return String(v==null?'':v).replace(/[\\\/:*?"<>|\x00-\x1f]+/g,'-').trim().slice(0,120)||'lampiran';}
 function attType(v){return typeof v==='string'&&/^[\w.+-]{1,60}\/[\w.+-]{1,80}$/.test(v)?v.toLowerCase():'application/octet-stream';}
@@ -699,9 +817,11 @@ function normAtts(a,blobs){
  return out;
 }
 
-/* Menerima isi file data atau isi penyimpanan. Hasilnya {f,t,s,a,blobs} yang aman untuk fill(), atau null bila bukan data form ini. */
+/* Menerima isi file data atau isi penyimpanan. Hasilnya {f,t,s,a,blobs} yang aman untuk fill(), atau null bila bukan data form ini.
+   File data milik form lain (penanda app berbeda) ditolak, supaya isinya tidak tertukar antar form. */
 function norm(o){
  if(!o||typeof o!=='object'||Array.isArray(o)||!o.f||typeof o.f!=='object'||Array.isArray(o.f))return null;
+ if(typeof o.app==='string'&&o.app!==CFG.app)return null;
  var f={},t={};
  Object.keys(o.f).forEach(function(k){
   var v=o.f[k];
@@ -723,13 +843,17 @@ function isEmpty(d){
   &&!Object.keys(t).some(function(id){return (t[id]||[]).some(function(r){return (r||[]).some(function(v){return v&&String(v).trim();});});})
   &&!Object.keys(s).some(function(k){return (s[k]||[]).some(function(p){return !!p&&!!(String(p.name||'').trim()||String(p.title||'').trim()||(p.sign&&p.sign.length));});});
 }
+/* Kode form (isian yang disebut di CFG.code) lalu nama project, tanpa yang kosong. Dipakai untuk nama file dan judul PDF. */
+function idParts(f){
+ return CFG.code.map(function(k){return f[k];}).concat([f.nama]).map(function(x){return String(x||'').trim();}).filter(Boolean);
+}
 function metaOf(c,d){
- var f=d.f||{};
- return {id:c.id,nama:str(f.nama),kode:str(f.kode),klien:str(f.klien),tgl:str(f.tgl_ko),created:c.created,updated:c.updated,file:c.file||'',sha:c.sha||'',repo:c.repo||'',supd:c.supd||0};
+ var f=d.f||{},kode=CFG.code.map(function(k){return str(f[k]);}).filter(Boolean).join(' / ');
+ return {id:c.id,nama:str(f.nama),kode:kode,klien:str(f.klien),tgl:str(f.tgl_ko),created:c.created,updated:c.updated,file:c.file||'',sha:c.sha||'',repo:c.repo||'',supd:c.supd||0};
 }
 function putMeta(m){var i=index.findIndex(function(x){return x.id===m.id;});if(i<0)index.push(m);else index[i]=m;}
 function fileStem(f,id){
- var s=[f.kode,f.nama].map(function(x){return String(x||'').trim();}).filter(Boolean).join('_');
+ var s=idParts(f).join('_');
  s=s.replace(/[^A-Za-z0-9_\-]+/g,'-').replace(/^[-_]+/,'').slice(0,80).replace(/[-_]+$/,'');
  return s||'form-'+id.slice(0,10);
 }
@@ -745,7 +869,7 @@ async function fileText(c,d){
    a[k].push({id:x.id,name:x.name,type:x.type,size:x.size,cap:x.cap,data:b64buf(v.buf)});
   }
  }
- return JSON.stringify({app:'form-kickoff-survey',v:1,id:c.id,created:c.created,updated:c.updated,f:d.f,t:d.t,s:d.s,a:a},null,1);
+ return JSON.stringify({app:CFG.app,v:1,id:c.id,created:c.created,updated:c.updated,f:d.f,t:d.t,s:d.s,a:a},null,1);
 }
 
 /* Simpan otomatis. Waktu updated hanya berubah bila isi form benar-benar berubah, karena waktu itu dipakai
@@ -784,9 +908,9 @@ function newForm(){
 }
 /* Isian dari versi form sebelumnya (satu form per browser) dijadikan form pertama di daftar. */
 function migrate(){
- if(LS.get('mig'))return;
+ if(!CFG.old||LS.get('mig'))return;
  try{
-  var old=norm(JSON.parse(localStorage.getItem(KEY)||'null'));
+  var old=norm(JSON.parse(localStorage.getItem(CFG.old)||'null'));
   if(old&&!isEmpty(old)){
    var now=Date.now(),c={id:newId(),created:now,updated:now,file:'',sha:'',repo:'',supd:0};
    LS.set('d:'+c.id,{id:c.id,created:now,updated:now,f:old.f,t:old.t,s:old.s,a:old.a});
@@ -811,7 +935,7 @@ async function exportJSON(){
  try{text=await fileText(c,d);}
  catch(e){await tell('Ekspor gagal',ghWhy(e));return;}
  var url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
- a.href=url;a.download='kickoff-survey-'+fileStem(d.f,c.id)+'.json';
+ a.href=url;a.download=CFG.dl+fileStem(d.f,c.id)+'.json';
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(url);},10000);
 }
@@ -824,7 +948,7 @@ function importJSON(inp){
  r.onload=async function(){
   var obj=null,d=null;
   try{obj=JSON.parse(r.result);d=norm(obj);}catch(e){d=null;}
-  if(!d){await tell('File tidak bisa dibuka','File itu bukan file data Form Kick Off & Survey.');return;}
+  if(!d){await tell('File tidak bisa dibuka','File itu bukan file data '+CFG.name+'.');return;}
   if(isEmpty(d)){await tell('File kosong','File itu tidak berisi isian form.');return;}
   var id=validId(obj.id)?obj.id:'',m=id?known(id):null;
   if(m&&!await ask('Form ini sudah ada di daftar','Form "'+(m.nama||'Tanpa nama project')+'" sudah ada di perangkat ini. Timpa isinya dengan isi file?','Timpa','Batal',true))return;
@@ -883,7 +1007,7 @@ var BL=(function(){
    var done=false,fin=function(){if(!done){done=true;res(db);}};
    setTimeout(fin,3000); /* ada browser yang tidak pernah menjawab */
    try{
-    var rq=indexedDB.open('mss-kickoff-survey',1);
+    var rq=indexedDB.open(CFG.db,1);
     rq.onupgradeneeded=function(){rq.result.createObjectStore('att');};
     rq.onsuccess=function(){if(done){rq.result.close();return;}db=rq.result;fin();};
     rq.onerror=rq.onblocked=fin;
@@ -1045,7 +1169,7 @@ function buildAtts(){
   b2.onclick=function(){pickAtt(sec,false);};
   note.setAttribute('role','status');
   row.appendChild(b1);row.appendChild(b2);
-  box.appendChild(el('p','atl','Foto & File Lampiran'));
+  box.appendChild(el('p','atl',box.dataset.ttl||'Foto & File Lampiran'));
   box.appendChild(ul);box.appendChild(row);box.appendChild(note);
  });
 }
@@ -1315,16 +1439,17 @@ function clearMirrors(){
  document.querySelectorAll('.hm').forEach(function(t){t.classList.remove('hm');});
 }
 function prepPrint(){
- var f=collect().f,p=[f.kode,f.nama].map(function(x){return String(x||'').trim();}).filter(Boolean).join(' - ');
- document.title=stash?'Form Kick Off & Survey (kosong)':'Kick Off & Survey'+(p?' - '+p:'');
+ var p=idParts(collect().f).join(' - ');
+ document.title=stash?CFG.name+' (kosong)':CFG.pdf+(p?' - '+p:'');
  clearMirrors();
  document.querySelectorAll('#form textarea').forEach(function(t){
   var m=el('div','pm',t.value);
   m.style.minHeight=getComputedStyle(t).minHeight;
   t.classList.add('hm');t.after(m);
  });
- /* Nama dan jabatan di bagian J serta keterangan lampiran juga diberi salinan, supaya teks panjang tercetak utuh. */
- document.querySelectorAll('.person input,.att input').forEach(function(t){
+ /* Nama dan jabatan penanda tangan serta keterangan lampiran juga diberi salinan, supaya teks panjang tercetak utuh.
+    Select ikut diberi salinan supaya pilihan yang belum diisi tercetak kosong, bukan tulisan "Pilih". */
+ document.querySelectorAll('.person input,.att input,#form select').forEach(function(t){
   var m=el('div','pm',t.value);
   m.style.minHeight=(t.offsetHeight||34)+'px';
   t.classList.add('hm');t.after(m);
@@ -1409,10 +1534,12 @@ async function deleteDoc(id){
 }
 
 /* ================= Penyimpanan di GitHub =================
-   Tiap form disimpan sebagai satu file .json di folder kickoffSurvey-data pada repository privat milik pemakai,
+   Tiap form disimpan sebagai satu file .json di folder CFG.dir pada repository privat milik pemakai,
    supaya daftar form sama di perangkat mana pun. Token hanya dikirim ke api.github.com.
    Sebuah form dianggap sama dengan GitHub bila file, sha, dan repo terisi dan updated sama dengan supd. */
-var GH_API='https://api.github.com',GH_DIR='kickoffSurvey-data';
+var GH_API='https://api.github.com',GH_DIR=CFG.dir;
+/* Sambungan GitHub dipakai bersama oleh semua halaman form di alamat ini, jadi kuncinya tidak ikut awalan per form. */
+var GHK='ks:gh';
 var gh=null;        /* { repo, token, branch } bila sudah disambungkan */
 var ghQueue=[];     /* file yang formnya sudah dihapus di sini tetapi belum terhapus di GitHub: { repo, file, sha } */
 var ghChain=Promise.resolve(); /* pekerjaan GitHub dijalankan satu per satu */
@@ -1420,6 +1547,8 @@ var ghJobs=0,ghLast=0,ghMsg='',ghMsgBad=false,ghAuthBad=false,ghBusy=false;
 var ghErr='',ghFlash='',ghSaved=null; /* keterangan di bilah atas: kesalahan simpan, hasil sinkron terakhir, simpan terakhir */
 var ghSkip=new Map(); /* file di folder data yang ternyata bukan file form: nama -> sha, supaya tidak diambil berulang */
 function ghLocked(fn){var p=ghChain.then(fn);ghChain=p.catch(function(){});return p;}
+/* Bila penyimpanan menolak, sambungan tetap berlaku selama halaman terbuka. */
+function ghStore(){try{if(gh)localStorage.setItem(GHK,JSON.stringify(gh));else localStorage.removeItem(GHK);}catch(e){}}
 function ghFail(status,message){var e=new Error(message||'GitHub '+status);e.status=status;return e;}
 function mine(m){return !!(gh&&m&&m.sha&&m.file&&m.repo===gh.repo);}
 function unsynced(m){return !mine(m)||m.updated!==m.supd;}
@@ -1474,7 +1603,7 @@ async function ghReady(){
  ghAuthBad=false;
  if(typeof info.default_branch==='string'&&info.default_branch&&info.default_branch!==gh.branch){
   gh.branch=info.default_branch;
-  try{LS.set('gh',gh);}catch(e){}
+  ghStore();
  }
 }
 /* Daftar file .json di folder data: nama -> sha. complete false bila GitHub memotong daftarnya. */
@@ -1799,7 +1928,7 @@ async function ghSubmit(e){
   await ghLocked(async function(){
    gh={repo:typeof info.full_name==='string'&&info.full_name?info.full_name:repo,token:token,branch:typeof info.default_branch==='string'&&info.default_branch?info.default_branch:'main'};
    ghAuthBad=false;ghMsg='';ghMsgBad=false;
-   try{LS.set('gh',gh);}catch(err){} /* bila penyimpanan menolak, sambungan berlaku selama halaman terbuka */
+   ghStore();
   });
   fin(true);
  }catch(err){
@@ -1816,17 +1945,29 @@ async function ghDisconnect(){
  if(!await ask('Putuskan sambungan GitHub?','Token dihapus dari perangkat ini. Form yang tersimpan di perangkat ini dan file di GitHub tidak ikut dihapus.','Putuskan','Batal'))return;
  await ghLocked(async function(){
   gh=null;ghQueue=[];ghMsg='';ghMsgBad=false;ghAuthBad=false;ghLast=0;ghErr='';ghFlash='';ghSaved=null;
-  LS.del('gh');LS.del('ghq');
+  ghStore();LS.del('ghq');
  });
  renderAll();
  $('ghConnect').focus();
 }
 function loadGh(){
- var c=LS.get('gh'),q=LS.get('ghq');
- if(c&&typeof c==='object'&&typeof c.repo==='string'&&c.repo&&typeof c.token==='string'&&c.token)
-  gh={repo:c.repo,token:c.token,branch:typeof c.branch==='string'&&c.branch?c.branch:'main'};
+ var c=null,q=LS.get('ghq');
+ try{c=JSON.parse(localStorage.getItem(GHK)||'null');}catch(e){c=null;}
+ gh=c&&typeof c==='object'&&typeof c.repo==='string'&&c.repo&&typeof c.token==='string'&&c.token
+  ?{repo:c.repo,token:c.token,branch:typeof c.branch==='string'&&c.branch?c.branch:'main'}:null;
  ghQueue=Array.isArray(q)?q.filter(function(x){return x&&typeof x.repo==='string'&&typeof x.file==='string'&&typeof x.sha==='string';}):[];
 }
+/* Sambungan diubah dari tab lain, misalnya dari halaman form satunya: tab ini mengikuti tanpa perlu dimuat ulang. */
+window.addEventListener('storage',function(e){
+ if(e.key!==GHK)return;
+ var changed=false;
+ ghLocked(async function(){
+  var was=gh;
+  loadGh();
+  changed=!was!==!gh||(!!gh&&(was.repo!==gh.repo||was.token!==gh.token));
+  if(changed){ghMsg='';ghMsgBad=false;ghAuthBad=false;ghLast=0;ghErr='';ghFlash='';ghSaved=null;}
+ }).then(function(){renderAll();if(changed&&gh)ghSync(false,true);});
+});
 
 /* ================= Mulai ================= */
 var formEl=$('form');
@@ -1840,9 +1981,12 @@ document.addEventListener('keydown',function(e){var m=$('more');if(e.key==='Esca
 window.addEventListener('online',function(){if(gh)ghSync(false,true);});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&gh&&!ghJobs&&Date.now()-ghLast>300000)ghSync(false,true);});
 buildChecks();
-buildKO();
+if(typeof buildExtra==='function')buildExtra();
+buildSug();
 buildAtts();
 Object.keys(TABLES).forEach(buildTable);
+linkLabels();
+$('ghDir').textContent=GH_DIR;
 (function start(){
  var ix=LS.get('idx');
  index=Array.isArray(ix)?ix.filter(function(m){return m&&validId(m.id);}):[];
